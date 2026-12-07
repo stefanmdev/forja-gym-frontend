@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo de FORJA GYM">
+  <!-- Isotipo de FORJA GYM: una mancuerna con la llama de la forja encima -->
+  <rect width="64" height="64" rx="16" fill="#C8F135"/>
+  <g fill="#0A0B0D">
+    <!-- Discos exteriores -->
+    <rect x="9" y="24" width="6" height="16" rx="2"/>
+    <rect x="49" y="24" width="6" height="16" rx="2"/>
+    <!-- Discos interiores -->
+    <rect x="16" y="18" width="8" height="28" rx="2.5"/>
+    <rect x="40" y="18" width="8" height="28" rx="2.5"/>
+    <!-- Barra -->
+    <rect x="24" y="30" width="16" height="5" rx="1.5"/>
+    <!-- Llama de la forja -->
+    <path d="M32 11c3.4 4.3 5.6 7.3 5.6 10.6a5.6 5.6 0 0 1-11.2 0c0-3.3 2.2-6.3 5.6-10.6Z"/>
+  </g>
+  <!-- Centro de la llama -->
+  <path fill="#C8F135" d="M32 18.6c1.5 1.9 2.4 3.2 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.4.9-2.7 2.4-4.6Z"/>
+</svg>
