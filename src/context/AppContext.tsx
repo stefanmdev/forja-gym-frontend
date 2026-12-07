@@ -1,6 +1,4 @@
 import { createContext, useContext } from "react";
-import type { ItemCarrito } from "../interfaces/carrito";
-import type { Producto } from "../interfaces/productos";
 import type { Usuario } from "../interfaces/usuarios";
 
 export interface AppContextType {
@@ -9,16 +7,6 @@ export interface AppContextType {
   setUsuario: React.Dispatch<React.SetStateAction<Usuario | null>>;
   // true mientras se consulta el perfil al cargar la app (evita redirigir al login con F5)
   verificandoSesion: boolean;
-
-  // Carrito guardado en localStorage: funciona sin iniciar sesión
-  carrito: ItemCarrito[];
-  cantidadCarrito: number;
-  agregarAlCarrito: (producto: Producto) => void;
-  cambiarCantidad: (id: string, cantidad: number) => void;
-  quitarDelCarrito: (id: string) => void;
-  vaciarCarrito: () => void;
-  // Recibe una función que calcula el carrito nuevo a partir del actual
-  actualizarCarrito: (calcular: (actual: ItemCarrito[]) => ItemCarrito[]) => void;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);
