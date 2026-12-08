@@ -4,7 +4,6 @@ import Imagen from "../shared/FotoPlaceholder";
 
 interface CardServicioProps {
   servicio: Servicio;
-  // Contenido extra al pie (en el panel de admin: estado y botones)
   children?: ReactNode;
 }
 
