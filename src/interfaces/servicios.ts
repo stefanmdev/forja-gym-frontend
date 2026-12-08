@@ -3,6 +3,7 @@ export interface Servicio {
   _id: string;
   nombre: string;
   descripcion: string;
+  // URL de Cloudinary, o "" si no tiene imagen (se muestra el recuadro de reemplazo)
   imagen: string;
   visibleEnHome: boolean;
   createdAt?: string;
@@ -17,4 +18,8 @@ export interface ListadoServicios {
   totalPaginas: number;
 }
 
-export type ServicioFormData = Omit<Servicio, "_id" | "createdAt" | "updatedAt">;
+// Datos del formulario. La imagen es un archivo opcional (input type="file"):
+// al crear sin archivo queda "", y al editar sin archivo el backend conserva la actual.
+export type ServicioFormData = Omit<Servicio, "_id" | "imagen" | "createdAt" | "updatedAt"> & {
+  imagen?: FileList;
+};
