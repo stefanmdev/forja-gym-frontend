@@ -6,20 +6,14 @@ import { Campo } from "./Campos";
 import Imagen from "./FotoPlaceholder";
 
 interface SelectorImagenProps {
-  // register("imagen", { validate: validarImagen }) del formulario
   registro: UseFormRegisterReturn;
   error?: FieldError;
-  // URL guardada (al editar). "" o sin valor: todavía no tiene imagen
   imagenActual?: string;
 }
 
-// Campo para elegir la imagen (JPG, PNG o WebP de hasta 2 MB), con vista previa.
-// Es opcional: al crear sin archivo queda sin imagen, y al editar sin archivo se conserva la actual.
 const SelectorImagen = ({ registro, error, imagenActual = "" }: SelectorImagenProps) => {
-  // URL temporal del archivo elegido, para mostrarlo antes de subirlo
   const [vistaPrevia, setVistaPrevia] = useState("");
 
-  // Libera la URL temporal cuando se elige otro archivo o se cierra el formulario
   useEffect(() => {
     return () => {
       if (vistaPrevia) URL.revokeObjectURL(vistaPrevia);
@@ -40,6 +34,7 @@ const SelectorImagen = ({ registro, error, imagenActual = "" }: SelectorImagenPr
   return (
     <Campo id="imagen" etiqueta="Imagen" error={error} ayuda={ayuda}>
       <div className="flex items-center gap-3">
+        {/* key: con cada imagen nueva la vista previa vuelve a intentar cargar */}
         <Imagen key={imagenMostrada} src={imagenMostrada} alt="Vista previa" className="size-11 shrink-0 rounded-lg" textoAlternativo="" />
         <input
           id="imagen"
