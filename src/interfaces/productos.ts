@@ -11,6 +11,7 @@ export interface Producto {
   precio: number;
   stock: number;
   categoria: CategoriaProducto;
+  // URL de Cloudinary, o "" si no tiene imagen (se muestra el recuadro de reemplazo)
   imagen: string;
   destacado: boolean;
   // true = se muestra en la tienda ("Activo"); false = "Oculto"
@@ -27,4 +28,8 @@ export interface ListadoProductos {
   totalPaginas: number;
 }
 
-export type ProductoFormData = Omit<Producto, "_id" | "createdAt" | "updatedAt">;
+// Datos del formulario. La imagen es un archivo opcional (input type="file"):
+// al crear sin archivo queda "", y al editar sin archivo el backend conserva la actual.
+export type ProductoFormData = Omit<Producto, "_id" | "imagen" | "createdAt" | "updatedAt"> & {
+  imagen?: FileList;
+};
