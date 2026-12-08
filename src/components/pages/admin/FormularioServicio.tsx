@@ -10,14 +10,11 @@ import Interruptor from "../../shared/Interruptor";
 import SelectorImagen from "../../shared/SelectorImagen";
 
 interface FormularioServicioProps {
-  // Sin servicio: crear. Con servicio: editar.
   servicio?: Servicio;
   alGuardar: () => void;
   alCancelar: () => void;
 }
 
-// ✅ Integración real con POST y PUT /api/servicios (multipart/form-data, con la imagen en Cloudinary).
-// Mismas reglas que validarServicio.js y multer.js.
 const FormularioServicio = ({ servicio, alGuardar, alCancelar }: FormularioServicioProps) => {
   const {
     register,

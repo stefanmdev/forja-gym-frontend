@@ -16,9 +16,6 @@ const SeccionServicios = () => {
     let vigente = true;
 
     const cargarServicios = async () => {
-      setCargando(true);
-      setError("");
-
       try {
         const respuesta = await listarServicios({ visibleEnHome: true });
         if (!vigente) return;
@@ -46,7 +43,11 @@ const SeccionServicios = () => {
     };
   }, [recarga]);
 
-  const reintentar = () => setRecarga((valor) => valor + 1);
+  const reintentar = () => {
+    setCargando(true);
+    setError("");
+    setRecarga((valor) => valor + 1);
+  };
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="titulo-servicios">
