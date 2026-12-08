@@ -23,9 +23,10 @@ export const listarServicios = async (parametros: ParametrosServicios = {}) => {
   }
 };
 
-// Arma el cuerpo multipart/form-data (PR #13): los campos van como texto
-// y la imagen, solo si se eligió un archivo, en el campo "imagen".
-const armarFormData = (datos: ServicioFormData) => {
+// Arma el cuerpo multipart/form-data (PR #13): si ya viene un FormData lo usa directo;
+// si viene ServicioFormData, los campos van como texto y la imagen, solo si se eligió un archivo, en "imagen".
+const armarFormData = (datos: ServicioFormData | FormData) => {
+  if (datos instanceof FormData) return datos;
   const formData = new FormData();
   formData.append("nombre", datos.nombre);
   formData.append("descripcion", datos.descripcion);
@@ -39,7 +40,7 @@ const armarFormData = (datos: ServicioFormData) => {
 
 // POST /api/servicios -> 201 { mensaje, servicio }, 409 si el nombre existe,
 // 400 de validación (array) o de la imagen ({ mensaje })
-export const crearServicio = async (datos: ServicioFormData) => {
+export const crearServicio = async (datos: ServicioFormData | FormData) => {
   try {
     return await fetch(urlServicios, {
       method: "POST",
@@ -54,7 +55,7 @@ export const crearServicio = async (datos: ServicioFormData) => {
 
 // PUT /api/servicios/:id -> 200 { mensaje, servicio }, 404 o 409 si el nombre existe.
 // Sin archivo nuevo, el backend conserva la imagen actual.
-export const editarServicio = async (id: string, datos: ServicioFormData) => {
+export const editarServicio = async (id: string, datos: ServicioFormData | FormData) => {
   try {
     return await fetch(`${urlServicios}/${id}`, {
       method: "PUT",
