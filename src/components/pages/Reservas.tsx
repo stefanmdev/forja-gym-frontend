@@ -36,7 +36,7 @@ const Reservas = () => {
   const [procesando, setProcesando] = useState(false);
   const [recarga, setRecarga] = useState(0);
 
-  // Clases del día elegido (GET /api/clases, ya implementado) y mis reservas (⏳ GET /api/reservas, pendiente).
+  // Clases del día elegido (GET /api/clases) y mis reservas (GET /api/reservas).
   // Se cargan por separado: si fallan las reservas, las clases se siguen mostrando.
   useEffect(() => {
     let vigente = true;

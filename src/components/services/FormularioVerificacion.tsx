@@ -10,6 +10,9 @@ import { MensajeCampo } from "../shared/Campos";
 interface FormularioVerificacionProps {
   email: string;
   alVerificar: () => void;
+  // Segundos hasta poder reenviar. Después del registro el código se acaba de enviar (60);
+  // desde el login puede ser viejo o haber vencido, así que se puede pedir otro enseguida (0).
+  esperaInicial?: number;
 }
 
 const SEGUNDOS_ESPERA = 60;
@@ -17,8 +20,8 @@ const SEGUNDOS_ESPERA = 60;
 // Pantalla para ingresar el código de 6 dígitos que llega por mail.
 // Se usa después del registro y cuando el login responde 403 (cuenta sin verificar).
 // No tiene ruta propia: es un paso dentro de /registro y de /login.
-const FormularioVerificacion = ({ email, alVerificar }: FormularioVerificacionProps) => {
-  const [segundos, setSegundos] = useState(SEGUNDOS_ESPERA);
+const FormularioVerificacion = ({ email, alVerificar, esperaInicial = SEGUNDOS_ESPERA }: FormularioVerificacionProps) => {
+  const [segundos, setSegundos] = useState(esperaInicial);
   const [reenviando, setReenviando] = useState(false);
   const {
     register,
@@ -62,7 +65,9 @@ const FormularioVerificacion = ({ email, alVerificar }: FormularioVerificacionPr
       </div>
       <h1 className="text-4xl text-white">Verificá tu correo</h1>
       <p className="mt-2 text-texto-suave">
-        Te enviamos un código de 6 dígitos a <strong className="text-white">{email}</strong>. Vence en 15 minutos.
+        {esperaInicial > 0 ? "Te enviamos un código de 6 dígitos a " : "Tu cuenta todavía no está verificada. Ingresá el código que enviamos a "}
+        <strong className="text-white">{email}</strong>
+        {esperaInicial > 0 ? ". Vence en 15 minutos." : " o pedí uno nuevo (vence a los 15 minutos)."}
       </p>
 
       <form onSubmit={handleSubmit(verificar)} className="mt-6 space-y-4" noValidate>

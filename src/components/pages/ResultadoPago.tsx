@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { LuCheck, LuHourglass, LuRefreshCw, LuX } from "react-icons/lu";
+import { useAppContext } from "../../context/AppContext";
 import { obtenerMensajeError } from "../../helpers/api";
 import { obtenerPedido } from "../../helpers/queriesPedidos";
 import type { EstadoPedido, Pedido } from "../../interfaces/pedidos";
@@ -59,6 +60,7 @@ const REGEX_ID = /^[a-f\d]{24}$/i;
 // base, que solo cambia con el webhook: la URL indica a qué página volvió, pero no confirma el pago.
 const ResultadoPago = ({ estado }: { estado: "aprobado" | "pendiente" | "rechazado" }) => {
   const [parametros] = useSearchParams();
+  const { recargarCarrito } = useAppContext();
   const idPedido = parametros.get("pedido") ?? "";
   const idValido = REGEX_ID.test(idPedido);
   const [pedido, setPedido] = useState<Pedido | null>(null);
@@ -77,6 +79,8 @@ const ResultadoPago = ({ estado }: { estado: "aprobado" | "pendiente" | "rechaza
         const datos: { pedido: Pedido } = await respuesta.json();
         setPedido(datos.pedido);
         setError("");
+        // Con el pago aprobado, el backend ya quitó del carrito lo comprado: se actualiza el contador
+        if (datos.pedido.estado === "aprobado") recargarCarrito();
       } else {
         setError(await obtenerMensajeError(respuesta, "No encontramos el pedido"));
       }
@@ -86,7 +90,7 @@ const ResultadoPago = ({ estado }: { estado: "aprobado" | "pendiente" | "rechaza
     return () => {
       vigente = false;
     };
-  }, [idPedido, idValido, recarga]);
+  }, [idPedido, idValido, recarga, recargarCarrito]);
 
   if (cargando) return <Cargando texto="Consultando el estado del pago..." />;
 

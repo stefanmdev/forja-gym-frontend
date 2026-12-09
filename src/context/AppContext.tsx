@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import type { ItemCarrito } from "../interfaces/carrito";
 import type { Usuario } from "../interfaces/usuarios";
 
 export interface AppContextType {
@@ -7,6 +8,13 @@ export interface AppContextType {
   setUsuario: React.Dispatch<React.SetStateAction<Usuario | null>>;
   // true mientras se consulta el perfil al cargar la app (evita redirigir al login con F5)
   verificandoSesion: boolean;
+  // Carrito: se guarda en MongoDB (con sesión o como invitado) y se lee de GET /api/carrito.
+  // Acá queda una copia de los items para el contador del menú y la página del carrito.
+  itemsCarrito: ItemCarrito[];
+  setItemsCarrito: React.Dispatch<React.SetStateAction<ItemCarrito[]>>;
+  cargandoCarrito: boolean;
+  // Vuelve a pedir el carrito al backend (por ejemplo, después de un error o de un pago aprobado)
+  recargarCarrito: () => void;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);

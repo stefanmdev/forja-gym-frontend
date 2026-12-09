@@ -52,7 +52,7 @@ const Login = () => {
   return (
     <PanelAutenticacion titulo="Volvé a entrenar" subtitulo="Reservá clases, seguí tus compras y gestioná tu plan." textoFoto="Foto: sala de musculación">
       {emailSinVerificar ? (
-        <FormularioVerificacion email={emailSinVerificar} alVerificar={() => setEmailSinVerificar("")} />
+        <FormularioVerificacion email={emailSinVerificar} esperaInicial={0} alVerificar={() => setEmailSinVerificar("")} />
       ) : (
         <>
           <h1 className="text-5xl text-white">Iniciá sesión</h1>

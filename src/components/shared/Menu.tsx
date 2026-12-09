@@ -10,7 +10,9 @@ import MenuCuenta from "./MenuCuenta.tsx";
 
 const Menu = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const { usuario, setUsuario } = useAppContext();
+  const { usuario, setUsuario, itemsCarrito } = useAppContext();
+  // Unidades en el carrito (la suma de las cantidades), para el número del ícono
+  const cantidadCarrito = itemsCarrito.reduce((total, item) => total + item.cantidad, 0);
   const navegacion = useNavigate();
 
   const logout = async () => {
@@ -63,11 +65,18 @@ const Menu = () => {
         <div className="hidden items-center gap-6 lg:flex">{enlaces}</div>
 
         <div className="flex items-center gap-2">
-           {/* La cantidad de productos se agrega en la rama del carrito, cuando el contexto tenga el carrito */}
-          <Link to="/carrito" className="btn-icono relative size-10" aria-label="Carrito">
+          <Link
+            to="/carrito"
+            className="btn-icono relative size-10"
+            aria-label={cantidadCarrito > 0 ? `Carrito, ${cantidadCarrito} ${cantidadCarrito === 1 ? "producto" : "productos"}` : "Carrito"}
+          >
             <LuShoppingCart className="size-5" aria-hidden="true" />
+            {cantidadCarrito > 0 && (
+              <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-lima px-1 text-[11px] font-bold text-fondo" aria-hidden="true">
+                {cantidadCarrito > 99 ? "99+" : cantidadCarrito}
+              </span>
+            )}
           </Link>
-
 
           {usuario ? (
             <MenuCuenta usuario={usuario} alCerrarSesion={logout} />
