@@ -1,1 +1,93 @@
 @import "tailwindcss";
+
+/* Identidad visual de FORJA GYM (según los mockups del grupo).
+   Cada variable genera clases de Tailwind: bg-lima, text-lima, bg-superficie, border-borde, font-titulo... */
+@theme {
+  --color-lima: #c8f135;
+  --color-lima-oscuro: #a9d018;
+  --color-fondo: #0a0b0d;
+  --color-fondo-alt: #0e1013;
+  --color-superficie: #14171b;
+  --color-superficie-2: #1b1f24;
+  --color-borde: #262a31;
+  --color-texto-suave: #9aa0a8;
+
+  /* Títulos condensados en mayúsculas. Se usan fuentes del sistema para no depender
+     de URLs externas: Bahnschrift (Windows), Arial Narrow (Mac) o Roboto Condensed (Android). */
+  --font-titulo: "Bahnschrift Condensed", "Bahnschrift", "Arial Narrow", "Roboto Condensed", "Oswald", sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-fondo text-zinc-100 font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo font-bold uppercase tracking-tight;
+    font-stretch: condensed;
+  }
+
+  /* Los íconos de calendario y reloj de los inputs nativos se ven claros en el modo oscuro */
+  input[type="date"],
+  input[type="time"] {
+    color-scheme: dark;
+  }
+}
+
+/* Clases reutilizables: así los formularios y botones se ven iguales en todo el sitio.
+   Al estar en la capa "components", cualquier clase de Tailwind que se agregue en el
+   JSX (por ejemplo w-full) tiene prioridad sobre estas. */
+@layer components {
+  .btn-primario,
+  .btn-secundario,
+  .btn-peligro {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  }
+
+  .btn-primario {
+    @apply bg-lima text-fondo hover:bg-lima-oscuro;
+  }
+
+  .btn-secundario {
+    @apply border border-borde bg-transparent text-zinc-100 hover:border-zinc-500 hover:bg-superficie-2;
+  }
+
+  .btn-peligro {
+    @apply border border-red-500/50 text-red-400 hover:bg-red-500/10;
+  }
+
+  .btn-icono {
+    @apply inline-flex size-9 items-center justify-center rounded-lg border border-borde text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .tarjeta {
+    @apply rounded-2xl border border-borde bg-superficie;
+  }
+
+  .etiqueta-seccion {
+    @apply text-xs font-bold tracking-[0.2em] text-lima uppercase;
+  }
+
+  .campo-label {
+    @apply mb-1.5 block text-sm font-semibold text-zinc-200;
+  }
+
+  .campo {
+    @apply w-full rounded-lg border border-borde bg-fondo px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-lima/70 focus:ring-2 focus:ring-lima/20 focus:outline-none;
+  }
+
+  .campo-error {
+    @apply border-red-500/80 focus:border-red-500 focus:ring-red-500/20;
+  }
+
+  .insignia {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+  }
+}

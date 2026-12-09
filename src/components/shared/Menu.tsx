@@ -6,11 +6,11 @@ import { cerrarSesion } from "../../helpers/queriesAuth";
 import { avisoBreve } from "../../utils/alertas";
 import { claseEnlaceMenu } from "../../utils/estilos";
 import Logo from "./Logo";
-import MenuCuenta from "./MenuCuenta";
+import MenuCuenta from "./MenuCuenta.tsx";
 
 const Menu = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const { usuario, setUsuario, cantidadCarrito } = useAppContext();
+  const { usuario, setUsuario } = useAppContext();
   const navegacion = useNavigate();
 
   const logout = async () => {
@@ -63,18 +63,11 @@ const Menu = () => {
         <div className="hidden items-center gap-6 lg:flex">{enlaces}</div>
 
         <div className="flex items-center gap-2">
-          <Link
-            to="/carrito"
-            className={`btn-icono relative size-10 ${cantidadCarrito > 0 ? "border-lima/60 text-lima" : ""}`}
-            aria-label={`Carrito, ${cantidadCarrito} productos`}
-          >
+           {/* La cantidad de productos se agrega en la rama del carrito, cuando el contexto tenga el carrito */}
+          <Link to="/carrito" className="btn-icono relative size-10" aria-label="Carrito">
             <LuShoppingCart className="size-5" aria-hidden="true" />
-            {cantidadCarrito > 0 && (
-              <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-lima px-1 text-[11px] font-bold text-fondo">
-                {cantidadCarrito}
-              </span>
-            )}
           </Link>
+
 
           {usuario ? (
             <MenuCuenta usuario={usuario} alCerrarSesion={logout} />
@@ -121,5 +114,6 @@ const Menu = () => {
     </header>
   );
 };
+
 
 export default Menu;
