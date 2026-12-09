@@ -6,6 +6,7 @@ import { CATEGORIAS_PRODUCTO, type CategoriaProducto, type ListadoProductos } fr
 import { Cargando, MensajeError, SinResultados } from "../shared/Estados";
 import EncabezadoSeccion from "../shared/EncabezadoSeccion";
 import Paginacion from "../shared/Paginacion";
+import BotonAgregarCarrito from "../services/BotonAgregarCarrito";
 import CardProducto from "../services/CardProducto";
 
 const PRODUCTOS_POR_PAGINA = 12;
@@ -161,7 +162,9 @@ const Tienda = () => {
           <>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {listado.productos.map((producto) => (
-                <CardProducto key={producto._id} producto={producto} />
+                <CardProducto key={producto._id} producto={producto}>
+                  <BotonAgregarCarrito producto={producto} />
+                </CardProducto>
               ))}
             </div>
             <div className="mt-8 flex justify-center">

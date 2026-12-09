@@ -1,7 +1,9 @@
 import { useForm, useWatch } from "react-hook-form";
 import { LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
+import { leerErroresDeCampos, obtenerMensajeError } from "../../helpers/api";
+import { enviarContacto } from "../../helpers/queriesConsultas";
 import type { AsuntoContacto, ContactoFormData } from "../../interfaces/contacto";
-import { alertaError } from "../../utils/alertas";
+import { alertaError, alertaExito } from "../../utils/alertas";
 import { DATOS_CONTACTO } from "../../utils/datosGimnasio";
 import { claseCampo } from "../../utils/estilos";
 import { REGEX_NOMBRE, REGEX_TELEFONO, reglasEmail, validarDigitosTelefono } from "../../utils/validaciones";
@@ -12,6 +14,7 @@ import { FotoPlaceholder } from "../shared/FotoPlaceholder";
 
 const ASUNTOS: AsuntoContacto[] = ["Consulta general", "Planes", "Clases", "Tienda", "Otro"];
 const MAXIMO_MENSAJE = 500;
+const CAMPOS_CONTACTO = ["nombreCompleto", "email", "telefono", "asunto", "mensaje"] as const;
 
 // Formulario de contacto "completamente validado" (requisito de la consigna)
 const Contacto = () => {
@@ -19,20 +22,33 @@ const Contacto = () => {
     register,
     handleSubmit,
     control,
+    reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<ContactoFormData>({ defaultValues: { asunto: "Consulta general", mensaje: "" } });
 
   // useWatch (en lugar de watch) funciona bien con React Compiler
   const largoMensaje = useWatch({ control, name: "mensaje" })?.length ?? 0;
 
-  // ⏳ CONEXIÓN PENDIENTE: todavía no existe un endpoint ni un servicio de correo para este formulario.
-  // Cuando el grupo lo defina, acá se envían los datos validados (ContactoFormData): si la respuesta
-  // es ok, se muestra alertaExito y se limpia el formulario con reset(); si no, alertaError.
-  const enviar = async () => {
-    await alertaError(
-      "Envío no disponible",
-      "El formulario todavía no está conectado. Mientras tanto, escribinos por WhatsApp o por email.",
-    );
+  // POST /api/contacto: el backend guarda el mensaje y envía la confirmación por correo.
+  // Responde 201 aunque falle el correo (el mensaje queda guardado): se muestra su texto.
+  const enviar = async (datos: ContactoFormData) => {
+    const respuesta = await enviarContacto(datos);
+    if (respuesta?.ok) {
+      const { mensaje }: { mensaje: string } = await respuesta.json();
+      alertaExito("¡Mensaje enviado!", mensaje);
+      // keepFieldsRef: vuelve a los valores iniciales sin desregistrar los inputs. Sin esta opción,
+      // con React Compiler los inputs no se vuelven a registrar y el siguiente envío sale vacío.
+      reset(undefined, { keepFieldsRef: true });
+      return;
+    }
+    // 400 de express-validator: cada error se muestra debajo de su campo
+    const erroresBackend = await leerErroresDeCampos(respuesta);
+    erroresBackend.forEach(({ path, msg }) => {
+      const campo = CAMPOS_CONTACTO.find((item) => item === path);
+      if (campo) setError(campo, { type: "backend", message: msg });
+    });
+    alertaError("No pudimos enviar el mensaje", await obtenerMensajeError(respuesta, "Probá de nuevo en unos minutos"));
   };
 
   const datosContacto = [

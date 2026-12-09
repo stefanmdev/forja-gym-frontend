@@ -1,8 +1,10 @@
 import { useForm } from "react-hook-form";
 import { Link, useParams } from "react-router";
 import { LuArrowLeft, LuCheck, LuMail } from "react-icons/lu";
+import { leerErroresDeCampos, obtenerMensajeError } from "../../helpers/api";
+import { enviarConsultaPlan } from "../../helpers/queriesConsultas";
 import type { ConsultaPlanFormData } from "../../interfaces/consultaPlan";
-import { alertaError } from "../../utils/alertas";
+import { alertaError, alertaExito } from "../../utils/alertas";
 import { claseCampo } from "../../utils/estilos";
 import { formatearPrecio } from "../../utils/formateador";
 import { PLANES_INFO, buscarPlan, type InfoPlan } from "../../utils/planes";
@@ -11,22 +13,36 @@ import { Campo } from "../shared/Campos";
 import { FotoPlaceholder } from "../shared/FotoPlaceholder";
 import Error404 from "./Error404";
 
+const CAMPOS_CONSULTA = ["nombreCompleto", "email", "telefono", "plan", "mensaje"] as const;
+
 // Formulario de consulta (requisito de la consigna). Arranca con el plan de la página.
 const FormularioConsulta = ({ planInicial }: { planInicial: InfoPlan["slug"] }) => {
   const {
     register,
     handleSubmit,
+    reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<ConsultaPlanFormData>({ defaultValues: { plan: planInicial } });
 
-  // ⏳ CONEXIÓN PENDIENTE: todavía no existe un endpoint ni un servicio de correo para la consulta
-  // y su respuesta automática por mail. Cuando el grupo lo defina, acá se envían los datos validados
-  // (ConsultaPlanFormData): si la respuesta es ok, alertaExito y reset(); si no, alertaError.
-  const enviar = async () => {
-    await alertaError(
-      "Envío no disponible",
-      "La consulta todavía no está conectada. Mientras tanto, escribinos desde la página de contacto.",
-    );
+  // POST /api/consultas-planes: el backend guarda la consulta y responde automáticamente
+  // por mail (requisito de la consigna). Responde 201 aunque falle el correo.
+  const enviar = async (datos: ConsultaPlanFormData) => {
+    const respuesta = await enviarConsultaPlan(datos);
+    if (respuesta?.ok) {
+      const { mensaje }: { mensaje: string } = await respuesta.json();
+      alertaExito("¡Consulta enviada!", mensaje);
+      // keepFieldsRef: vuelve a los valores iniciales sin desregistrar los inputs. Sin esta opción,
+      // con React Compiler los inputs no se vuelven a registrar y el siguiente envío sale vacío.
+      reset(undefined, { keepFieldsRef: true });
+      return;
+    }
+    const erroresBackend = await leerErroresDeCampos(respuesta);
+    erroresBackend.forEach(({ path, msg }) => {
+      const campo = CAMPOS_CONSULTA.find((item) => item === path);
+      if (campo) setError(campo, { type: "backend", message: msg });
+    });
+    alertaError("No pudimos enviar la consulta", await obtenerMensajeError(respuesta, "Probá de nuevo en unos minutos"));
   };
 
   return (

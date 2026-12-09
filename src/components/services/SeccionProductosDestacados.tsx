@@ -6,6 +6,7 @@ import { listarCatalogo } from "../../helpers/queriesCatalogo";
 import type { ListadoProductos, Producto } from "../../interfaces/productos";
 import EncabezadoSeccion from "../shared/EncabezadoSeccion";
 import { Cargando, MensajeError, SinResultados } from "../shared/Estados";
+import BotonAgregarCarrito from "./BotonAgregarCarrito";
 import CardProducto from "./CardProducto";
 
 // Productos destacados de la página principal (GET /api/catalogo?destacado=true).
@@ -59,7 +60,9 @@ const SeccionProductosDestacados = () => {
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {productos.map((producto) => (
-                <CardProducto key={producto._id} producto={producto} />
+                <CardProducto key={producto._id} producto={producto}>
+                  <BotonAgregarCarrito producto={producto} />
+                </CardProducto>
               ))}
             </div>
           )}
