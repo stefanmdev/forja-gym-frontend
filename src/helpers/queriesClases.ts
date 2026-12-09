@@ -63,3 +63,12 @@ export const borrarClase = async (id: string) => {
     console.error(error);
   }
 };
+
+// GET /api/clases/:id/inscriptos (admin) -> 200 { inscriptos }, 404 si la clase no existe
+export const obtenerInscriptos = async (id: string) => {
+  try {
+    return await fetch(`${urlClases}/${id}/inscriptos`, { credentials: "include" });
+  } catch (error) {
+    console.error(error);
+  }
+};

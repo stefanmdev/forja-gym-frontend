@@ -36,6 +36,7 @@ const Footer = () => {
           <ul className="space-y-2.5">
             <li><Link to="/" className={claseEnlace}>Inicio</Link></li>
             <li><Link to="/#planes" className={claseEnlace}>Planes</Link></li>
+            <li><Link to="/#servicios" className={claseEnlace}>Servicios</Link></li>
             <li><Link to="/tienda" className={claseEnlace}>Tienda</Link></li>
             <li><Link to="/nosotros" className={claseEnlace}>Nosotros</Link></li>
             <li><Link to="/contacto" className={claseEnlace}>Contacto</Link></li>
@@ -44,11 +45,18 @@ const Footer = () => {
 
         <div>
           <h2 className={claseTitulo}>Contacto</h2>
-          <ul className="space-y-2.5 text-sm text-zinc-200">
-            <li className="flex items-center gap-2"><LuMapPin className="text-lima" aria-hidden="true" /> {DATOS_CONTACTO.direccion}</li>
-            <li className="flex items-center gap-2"><LuPhone className="text-lima" aria-hidden="true" /> {DATOS_CONTACTO.telefono}</li>
-            <li className="flex items-center gap-2"><LuMail className="text-lima" aria-hidden="true" /> {DATOS_CONTACTO.email}</li>
-          </ul>
+          {/* Teléfono y email como enlaces: en el celular abren la llamada o el correo */}
+          <address className="space-y-2.5 text-sm text-zinc-200 not-italic">
+            <p className="flex items-center gap-2">
+              <LuMapPin className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.direccion}
+            </p>
+            <a href={`tel:${DATOS_CONTACTO.telefono.replace(/[^\d+]/g, "")}`} className={`flex items-center gap-2 ${claseEnlace}`}>
+              <LuPhone className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.telefono}
+            </a>
+            <a href={`mailto:${DATOS_CONTACTO.email}`} className={`flex items-center gap-2 break-all ${claseEnlace}`}>
+              <LuMail className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.email}
+            </a>
+          </address>
         </div>
 
         <div>

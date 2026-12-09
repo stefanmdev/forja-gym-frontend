@@ -1,15 +1,22 @@
 import { Link } from "react-router";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { LuBox, LuGitBranch, LuLayoutGrid } from "react-icons/lu";
-import { EQUIPO } from "../../utils/datosGimnasio";
+import { LuStar } from "react-icons/lu";
+import { EQUIPO, OPINIONES_WEB } from "../../utils/datosGimnasio";
 import { obtenerIniciales } from "../../utils/formateador";
 import EncabezadoSeccion from "../shared/EncabezadoSeccion";
 
-const FORMA_DE_TRABAJO = [
-  { icono: LuLayoutGrid, titulo: "Kanban en Trello", texto: "Cada tarea con responsable, prioridad y criterios de aceptación." },
-  { icono: LuGitBranch, titulo: "Git con ramas por funcionalidad", texto: "Pull requests revisados por otro integrante antes de integrar." },
-  { icono: LuBox, titulo: "Backend primero", texto: "Definimos modelos y API, y después construimos las pantallas." },
-];
+// Cinco estrellas: se pintan de lima las que corresponden a la calificación
+const Estrellas = ({ cantidad }: { cantidad: number }) => (
+  <span role="img" className="mt-1 flex gap-0.5" aria-label={`${cantidad} de 5 estrellas`}>
+    {[1, 2, 3, 4, 5].map((numero) => (
+      <LuStar
+        key={numero}
+        aria-hidden="true"
+        className={`size-4 ${numero <= cantidad ? "fill-lima text-lima" : "text-zinc-600"}`}
+      />
+    ))}
+  </span>
+);
 
 // Página "Acerca de nosotros": el equipo que desarrolló el sitio (requisito de la consigna)
 const Nosotros = () => (
@@ -53,17 +60,34 @@ const Nosotros = () => (
       })}
     </ul>
 
-    <h2 className="mt-16 text-4xl text-white">Cómo trabajamos</h2>
+    {/* Opiniones sobre la experiencia de uso de la web (ilustrativas, ver OPINIONES_WEB) */}
+    <h2 className="mt-16 text-4xl text-white">Opiniones de usuarios</h2>
+    <p className="mt-2 text-sm text-texto-suave">Opiniones ilustrativas sobre la experiencia de uso del sitio.</p>
     <div className="mt-6 grid gap-4 md:grid-cols-3">
-      {FORMA_DE_TRABAJO.map(({ icono: Icono, titulo, texto }) => (
-        <div key={titulo} className="tarjeta p-6">
-          <div className="flex size-10 items-center justify-center rounded-lg bg-lima/10">
-            <Icono className="size-5 text-lima" aria-hidden="true" />
-          </div>
-          <h3 className="mt-4 font-sans text-base font-semibold tracking-normal text-white normal-case">{titulo}</h3>
-          <p className="mt-1 text-sm text-texto-suave">{texto}</p>
-        </div>
-      ))}
+      {OPINIONES_WEB.map((opinion) => {
+        const [nombre, apellido] = opinion.nombre.split(" ");
+        return (
+          <figure key={opinion.nombre} className="tarjeta flex flex-col p-6">
+            <figcaption className="flex items-center gap-3">
+              {opinion.foto ? (
+                <img src={opinion.foto} alt={`Foto de ${opinion.nombre}`} className="size-14 rounded-full border border-borde object-cover" loading="lazy" />
+              ) : (
+                <span
+                  className="flex size-14 shrink-0 items-center justify-center rounded-full border border-lima/40 bg-lima/10 font-titulo text-xl font-bold text-lima"
+                  aria-hidden="true"
+                >
+                  {obtenerIniciales(nombre, apellido)}
+                </span>
+              )}
+              <span>
+                <span className="block font-semibold text-white">{opinion.nombre}</span>
+                <Estrellas cantidad={opinion.estrellas} />
+              </span>
+            </figcaption>
+            <blockquote className="mt-4 text-sm text-zinc-300">“{opinion.texto}”</blockquote>
+          </figure>
+        );
+      })}
     </div>
   </section>
 );

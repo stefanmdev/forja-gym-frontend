@@ -8,6 +8,8 @@ import EncabezadoSeccion from "../shared/EncabezadoSeccion";
 import { Cargando, MensajeError, SinResultados } from "../shared/Estados";
 import CardProducto from "./CardProducto";
 
+// Productos destacados de la página principal (GET /api/catalogo?destacado=true).
+// El catálogo público ya devuelve solo los productos activos.
 const SeccionProductosDestacados = () => {
   const [productos, setProductos] = useState<Producto[]>([]);
   const [cargando, setCargando] = useState(true);
@@ -17,26 +19,18 @@ const SeccionProductosDestacados = () => {
   useEffect(() => {
     let vigente = true;
     const cargarProductos = async () => {
-      try {
-        const respuesta = await listarCatalogo({ destacado: true, limite: 4 });
-        if (!vigente) return;
-        if (!respuesta?.ok) {
-          setError(await obtenerMensajeError(respuesta, "No se pudieron cargar los productos"));
-          return;
-        }
-
-        const datos = (await respuesta.json()) as ListadoProductos;
-        if (!vigente) return;
-        setProductos(datos.productos.filter((producto) => producto.destacado && producto.activo));
+      const respuesta = await listarCatalogo({ destacado: true, limite: 4 });
+      if (!vigente) return;
+      if (respuesta?.ok) {
+        const listado: ListadoProductos = await respuesta.json();
+        setProductos(listado.productos);
         setError("");
-      } catch (errorCarga) {
-        console.error(errorCarga);
-        if (vigente) setError("No se pudieron cargar los productos. Intentá nuevamente.");
-      } finally {
-        if (vigente) setCargando(false);
+      } else {
+        setError(await obtenerMensajeError(respuesta, "No se pudieron cargar los productos"));
       }
+      setCargando(false);
     };
-    void cargarProductos();
+    cargarProductos();
     return () => {
       vigente = false;
     };
@@ -45,15 +39,15 @@ const SeccionProductosDestacados = () => {
   const reintentar = () => {
     setCargando(true);
     setError("");
-    setRecarga((valor) => valor + 1);
+    setRecarga(recarga + 1);
   };
 
   return (
-    <section className="border-y border-borde bg-fondo-alt py-20">
+    <section className="border-t border-borde bg-fondo-alt pt-20 pb-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <EncabezadoSeccion etiqueta="Tienda" titulo="Comprá online" />
-          <p className="max-w-sm text-texto-suave">Pagás con Mercado Pago y lo retirás en recepción. Este catálogo también lo carga el admin.</p>
+          <p className="max-w-sm text-texto-suave">Pagás con Mercado Pago y lo retirás en recepción.</p>
         </div>
         <div className="mt-10">
           {cargando ? (
@@ -61,7 +55,7 @@ const SeccionProductosDestacados = () => {
           ) : error ? (
             <MensajeError mensaje={error} alReintentar={reintentar} />
           ) : productos.length === 0 ? (
-            <SinResultados titulo="Todavía no hay productos en la tienda" />
+            <SinResultados titulo="Pronto vas a ver acá nuestros productos destacados" />
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {productos.map((producto) => (

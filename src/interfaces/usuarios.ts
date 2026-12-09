@@ -35,3 +35,24 @@ export interface LoginFormData {
   email: string;
   password: string;
 }
+
+// Respuesta real de GET /api/usuarios (15 por página)
+export interface ListadoUsuarios {
+  usuarios: Usuario[];
+  cantidadUsuarios: number;
+  paginaActual: number;
+  totalPaginas: number;
+}
+
+// Formulario de la administración. password solo se envía al crear (el PUT nunca la acepta).
+// planVigenteHasta: "AAAA-MM-DD" o "" si el plan no está pagado.
+export interface UsuarioFormData {
+  nombre: string;
+  apellido: string;
+  email: string;
+  telefono: string;
+  plan: Plan;
+  rol: Rol;
+  planVigenteHasta: string;
+  password?: string;
+}
