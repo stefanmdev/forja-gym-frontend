@@ -55,3 +55,13 @@ export const claseYaEmpezo = (fecha: string, horario: string) =>
 // "Lucía", "Pérez" -> "LP"
 export const obtenerIniciales = (nombre: string, apellido = "") =>
   `${nombre.charAt(0)}${apellido.charAt(0)}`.toUpperCase();
+
+// Las fechas de vencimiento del plan se guardan como el final del día en Argentina.
+// Se muestran siempre con esa zona horaria, para que no cambie el día según el navegador.
+const ZONA_ARGENTINA = "America/Argentina/Buenos_Aires";
+
+// "2026-12-31T02:59:59.000Z" -> "2026-12-31" (valor de un <input type="date">)
+export const aFechaISOArgentina = (fecha: string) => new Date(fecha).toLocaleDateString("en-CA", { timeZone: ZONA_ARGENTINA });
+
+// "2026-12-31T02:59:59.000Z" -> "31/12/2026"
+export const formatearFechaArgentina = (fecha: string) => new Date(fecha).toLocaleDateString("es-AR", { timeZone: ZONA_ARGENTINA });

@@ -1,5 +1,4 @@
 // Datos estáticos del gimnasio y de las páginas informativas.
-// Los valores entre corchetes son de relleno, como en los mockups: el grupo los completa.
 
 import fotoAgustin from "../assets/equipo/agustin-beltran.jpg";
 import fotoNaza from "../assets/equipo/naza-villafanez.jpg";
@@ -24,7 +23,7 @@ export const DATOS_CONTACTO = {
   },
 };
 
-// Ubicación para el clima (Open-Meteo). ⏳ Ajustar a la ciudad real del gimnasio.
+// Ubicación del gimnasio para consultar el clima (Open-Meteo)
 export const UBICACION_CLIMA = {
   ciudad: "San Miguel de Tucumán",
   latitud: -26.8083,
@@ -33,20 +32,34 @@ export const UBICACION_CLIMA = {
 
 export const VERSION_SISTEMA = "1.0.0";
 
+// Profesores del gimnasio (página principal). Son datos de ejemplo del proyecto.
 export const PROFESORES = [
-  { nombre: "Nombre Apellido", especialidad: "Musculación" },
-  { nombre: "Nombre Apellido", especialidad: "Funcional y HIIT" },
-  { nombre: "Nombre Apellido", especialidad: "Yoga" },
-  { nombre: "Nombre Apellido", especialidad: "Spinning y boxeo" },
+  { nombre: "Martina Ríos", especialidad: "Musculación" },
+  { nombre: "Diego Paz", especialidad: "Funcional y HIIT" },
+  { nombre: "Carla Medina", especialidad: "Yoga" },
+  { nombre: "Lucas Herrera", especialidad: "Spinning y boxeo" },
 ];
 
+// Comentarios de clientes (página principal). Son ilustrativos: no son de clientes reales,
+// y la página lo aclara. Se reemplazan cuando el gimnasio tenga testimonios autorizados.
 export const TESTIMONIOS = [
-  { texto: "[Comentario real de un cliente sobre su experiencia en el gimnasio.]", plan: "Plan Full" },
-  { texto: "[Comentario real de un cliente sobre las clases grupales.]", plan: "Solo clases" },
-  { texto: "[Comentario real de un cliente sobre los profes.]", plan: "Solo musculación" },
+  { nombre: "Julieta Castro", plan: "Plan Full", texto: "Combino la sala con las clases de funcional y en dos meses noté el cambio. Los profes siempre están atentos." },
+  { nombre: "Nicolás Herrera", plan: "Solo clases", texto: "Las clases de spinning son lo mejor de la semana. Reservo desde el celular y no tengo que esperar en recepción." },
+  { nombre: "Sofía Díaz", plan: "Solo musculación", texto: "Me armaron una rutina a medida y la van ajustando cada mes. El ambiente es muy bueno para entrenar." },
 ];
 
-export const MARCAS = ["Logo marca", "Logo marca", "Logo marca", "Logo marca", "Logo marca", "Logo marca"];
+// Marcas con las que trabaja el gimnasio (publicidad de la página principal, requisito de la consigna).
+// Son marcas ficticias, creadas para este proyecto académico.
+export const MARCAS = ["IRONLAB", "PULSO", "TITAN GRIP", "NÚCLEO", "ANDES FIT", "VOLTA"];
+
+// Opiniones sobre el uso de la web (página Nosotros). Son ilustrativas y la página lo aclara.
+// Para usar testimonios reales, cargar el nombre, el comentario y la foto (con autorización)
+// de cada persona en "foto"; sin foto se muestran sus iniciales en el círculo.
+export const OPINIONES_WEB: { nombre: string; estrellas: number; texto: string; foto?: string }[] = [
+  { nombre: "Valentina Ruiz", estrellas: 5, texto: "Me registré, verifiqué el correo y reservé mi primera clase en menos de cinco minutos." },
+  { nombre: "Tomás Medina", estrellas: 5, texto: "La tienda es clarísima: busqué la proteína, pagué con Mercado Pago y la retiré en recepción." },
+  { nombre: "Camila Sosa", estrellas: 4, texto: "Desde el celular se ve muy bien. Me encanta ver los cupos de cada clase antes de reservar." },
+];
 
 // Equipo que desarrolló el sitio (página Nosotros). ⏳ Agregar los enlaces de GitHub y LinkedIn.
 export const EQUIPO = [

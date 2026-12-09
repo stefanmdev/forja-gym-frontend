@@ -30,3 +30,12 @@ export interface ClaseFormData {
   horario: string;
   cupoMaximo: number;
 }
+
+// Respuesta real de GET /api/clases/:id/inscriptos (solo admin): datos de contacto de cada inscripto
+export interface Inscripto {
+  _id: string;
+  nombre: string;
+  apellido: string;
+  email: string;
+  telefono: string;
+}
