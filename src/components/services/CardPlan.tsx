@@ -4,9 +4,16 @@ import { formatearPrecio } from "../../utils/formateador";
 import type { InfoPlan } from "../../utils/planes";
 
 // Tarjeta de un plan mensual. "Consultar plan" lleva a /planes/:slug (detalle con formulario).
+// Hover: borde lima y resplandor en 300 ms; la elevación de 4 px (-translate-y-1) va con
+// motion-safe, así no se mueve si el sistema pide reducir el movimiento.
+// El plan destacado tiene el borde y el resplandor siempre, y en el hover el resplandor crece.
 const CardPlan = ({ plan }: { plan: InfoPlan }) => (
   <article
-    className={`tarjeta relative flex flex-col p-7 ${plan.destacado ? "border-lima shadow-[0_0_40px_-12px] shadow-lima/40" : ""}`}
+    className={`tarjeta relative flex flex-col p-7 transition duration-300 hover:border-lima motion-safe:hover:-translate-y-1 ${
+      plan.destacado
+        ? "border-lima shadow-[0_0_40px_-12px] shadow-lima/40 hover:shadow-[0_0_48px_-8px] hover:shadow-lima/50"
+        : "hover:shadow-[0_0_40px_-12px] hover:shadow-lima/40"
+    }`}
   >
     {plan.destacado && (
       <span className="absolute -top-3 left-6 rounded-full bg-lima px-3 py-1 text-[11px] font-bold tracking-wider text-fondo uppercase">

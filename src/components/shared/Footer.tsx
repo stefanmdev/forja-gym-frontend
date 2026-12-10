@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
-import { LuClock, LuMail, LuMapPin } from "react-icons/lu";
+import { LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 import { DATOS_CONTACTO } from "../../utils/datosGimnasio";
 import Logo from "./Logo";
 
@@ -45,17 +45,22 @@ const Footer = () => {
 
         <div>
           <h2 className={claseTitulo}>Contacto</h2>
-          {/* Sin datos inventados: la ciudad y el formulario de contacto (ver datosGimnasio.ts) */}
+          {/* Datos ficticios: van como texto, sin enlaces de llamada ni de correo (ver datosGimnasio.ts) */}
           <address className="space-y-2.5 text-sm text-zinc-200 not-italic">
-            <p className="flex items-center gap-2">
-              <LuMapPin className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.ciudad}
+            <p className="flex items-start gap-2">
+              <LuMapPin className="mt-0.5 shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.direccion}
             </p>
-            <Link to="/contacto" className={`flex items-center gap-2 ${claseEnlace}`}>
-              <LuMail className="shrink-0 text-lima" aria-hidden="true" /> Escribinos desde el formulario
-            </Link>
-            <p className="flex items-center gap-2 text-texto-suave">
-              <LuClock className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.aConfirmar}
+            <p className="flex items-start gap-2">
+              <LuPhone className="mt-0.5 shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.celular}
             </p>
+            <p className="flex items-start gap-2 break-all">
+              <LuMail className="mt-0.5 shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.email}
+            </p>
+            {DATOS_CONTACTO.horarios.map((item) => (
+              <p key={item.dias} className="flex items-start gap-2">
+                <LuClock className="mt-0.5 shrink-0 text-lima" aria-hidden="true" /> {item.dias}: {item.horario}
+              </p>
+            ))}
           </address>
         </div>
       </div>

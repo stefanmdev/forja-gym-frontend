@@ -5,16 +5,27 @@ import fotoNaza from "../assets/equipo/naza-villafanez.jpg";
 import fotoSamuel from "../assets/equipo/samuel-gallardo.jpg";
 import fotoStefan from "../assets/equipo/stefan-dios.jpg";
 import fotoFlor from "../assets/equipo/flor-molina.jpg";
+// Fotos ilustrativas de Unsplash (Licencia Unsplash: uso libre, sin atribución obligatoria).
+// Los profesores son ficticios: las fotos no muestran a personas reales del gimnasio.
+import fotoMartina from "../assets/profesores/martina-rios.webp";
+import fotoDiego from "../assets/profesores/diego-paz.webp";
+import fotoCarla from "../assets/profesores/carla-medina.webp";
+import fotoLucas from "../assets/profesores/lucas-herrera.webp";
 
-// Ciudad del gimnasio: se muestra en el Footer y en Contacto, y se usa para el clima
+// Ciudad del gimnasio: forma parte de la dirección y se usa para el clima
 const CIUDAD = "San Miguel de Tucumán";
 
-// Datos de contacto. FORJA GYM es un proyecto académico: el gimnasio no tiene dirección,
-// teléfono, email ni horarios reales, así que no se inventan. Se muestra la ciudad y el
-// formulario de contacto es el canal para escribir. Cuando existan los datos, se cargan acá.
+// Datos de contacto que se muestran en el Footer y en Contacto. Son ficticios (proyecto
+// académico): se muestran como texto, sin enlaces tel: ni mailto:, porque el número o el
+// correo podrían pertenecer a otra persona.
 export const DATOS_CONTACTO = {
-  ciudad: CIUDAD,
-  aConfirmar: "Dirección, teléfono y horarios a confirmar",
+  direccion: `Av. Forja 1450, ${CIUDAD}`,
+  celular: "+54 9 381 555-0123",
+  email: "contacto@forjagym.com",
+  horarios: [
+    { dias: "Lunes a viernes", horario: "06:00 a 23:00" },
+    { dias: "Sábados", horario: "08:00 a 20:00" },
+  ],
   // ⏳ Reemplazar por los enlaces reales. Mientras tanto llevan a la página 404,
   // como pide la consigna para los enlaces sin funcionalidad.
   redes: {
@@ -35,10 +46,10 @@ export const VERSION_SISTEMA = "1.0.0";
 
 // Profesores del gimnasio (página principal). Son datos de ejemplo del proyecto.
 export const PROFESORES = [
-  { nombre: "Martina Ríos", especialidad: "Musculación" },
-  { nombre: "Diego Paz", especialidad: "Funcional y HIIT" },
-  { nombre: "Carla Medina", especialidad: "Yoga" },
-  { nombre: "Lucas Herrera", especialidad: "Spinning y boxeo" },
+  { nombre: "Martina Ríos", especialidad: "Musculación", foto: fotoMartina },
+  { nombre: "Diego Paz", especialidad: "Funcional y HIIT", foto: fotoDiego },
+  { nombre: "Carla Medina", especialidad: "Yoga", foto: fotoCarla },
+  { nombre: "Lucas Herrera", especialidad: "Spinning y boxeo", foto: fotoLucas },
 ];
 
 // Comentarios de clientes (página principal). Son ilustrativos: no son de clientes reales,
