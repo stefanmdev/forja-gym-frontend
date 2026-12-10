@@ -1,0 +1,42 @@
+# AGENTS.md · forja-gym-frontend
+
+Frontend de FORJA GYM con React 19, TypeScript, Vite, React Compiler y Tailwind CSS 4. Consume la API de `forja-gym-backend`. Proyecto académico: el código tiene que ser simple y fácil de explicar.
+
+## Comandos
+
+```bash
+pnpm install --frozen-lockfile   # instalar sin modificar pnpm-lock.yaml
+pnpm dev                         # http://localhost:5173 (necesita el backend en http://localhost:3000)
+pnpm lint                        # ESLint
+pnpm build                       # tsc -b + vite build
+```
+
+Un cambio está verificado cuando `pnpm lint` y `pnpm build` terminan sin errores y la pantalla se probó en el navegador contra el backend, en escritorio y a 375 px de ancho.
+
+## Arquitectura
+
+- `App.tsx`: todas las rutas. `ProtectorRutas` protege las que requieren sesión y, con `soloAdmin`, las de `/admin`.
+- `context/`: `AppContext` y `AppProvider` con la sesión (`usuario`, de `GET /api/auth/perfil`) y el carrito (`itemsCarrito`, de `GET /api/carrito`).
+- `helpers/`: una función por endpoint en `queries<Recurso>.ts`. Cada una devuelve el `Response` de `fetch` o `undefined` si no hubo conexión. Los errores se leen con `obtenerMensajeError` y `leerErroresDeCampos` de `api.ts`.
+- `components/pages/` (páginas), `pages/admin/` (panel), `services/` (componentes de cada funcionalidad) y `shared/` (layouts y componentes reutilizables).
+- `interfaces/`: tipos que reflejan las respuestas del backend.
+- `utils/`: datos fijos, validaciones, formato y alertas de SweetAlert2.
+
+## Convenciones
+
+- Componentes funcionales en archivos `.tsx` con PascalCase. Nombres y textos en español.
+- React Router se importa desde `react-router`, no desde `react-router-dom`.
+- Formularios con React Hook Form. Los errores 400 del backend se muestran debajo de cada campo con `setError`.
+- Estilos con clases de Tailwind. Las clases repetidas van en `index.css` (`@layer components`).
+- React Compiler está activo: no hace falta agregar `useMemo`, `useCallback` ni `memo` por rendimiento.
+- Las peticiones van con `credentials: "include"` cuando necesitan la sesión o el carrito.
+- Íconos de `react-icons`. Sin bibliotecas de componentes ni dependencias nuevas sin acuerdo del equipo.
+- Sin `console.log` de depuración. Solo `console.error` en los `catch`.
+
+## Seguridad
+
+- No usar `localStorage` ni `sessionStorage`: la sesión es una cookie `httpOnly` y el carrito vive en la base.
+- Nunca guardar ni mostrar tokens, contraseñas o códigos de verificación. El frontend no lee la cookie.
+- Los precios y permisos los decide el backend. Ocultar un botón en la interfaz no reemplaza la validación del servidor.
+- `.env` no se commitea. La única variable es `VITE_API_URL`, que no es secreta y se usa solo en desarrollo.
+- En producción, `/api/*` pasa por el proxy de `netlify.toml`: no cambiar la URL de la API por la de Render en el código.
