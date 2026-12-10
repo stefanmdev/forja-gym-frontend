@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
-import { LuMail, LuMapPin, LuPhone } from "react-icons/lu";
+import { LuClock, LuMail, LuMapPin } from "react-icons/lu";
 import { DATOS_CONTACTO } from "../../utils/datosGimnasio";
 import Logo from "./Logo";
 
@@ -24,7 +24,7 @@ const Footer = () => {
 
   return (
     <footer className="border-t border-borde bg-fondo">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
         <div>
           <Logo />
           <p className="mt-4 mb-5 max-w-xs text-sm text-texto-suave">Musculación, clases grupales, reserva online y tienda.</p>
@@ -45,27 +45,18 @@ const Footer = () => {
 
         <div>
           <h2 className={claseTitulo}>Contacto</h2>
-          {/* Teléfono y email como enlaces: en el celular abren la llamada o el correo */}
+          {/* Sin datos inventados: la ciudad y el formulario de contacto (ver datosGimnasio.ts) */}
           <address className="space-y-2.5 text-sm text-zinc-200 not-italic">
             <p className="flex items-center gap-2">
-              <LuMapPin className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.direccion}
+              <LuMapPin className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.ciudad}
             </p>
-            <a href={`tel:${DATOS_CONTACTO.telefono.replace(/[^\d+]/g, "")}`} className={`flex items-center gap-2 ${claseEnlace}`}>
-              <LuPhone className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.telefono}
-            </a>
-            <a href={`mailto:${DATOS_CONTACTO.email}`} className={`flex items-center gap-2 break-all ${claseEnlace}`}>
-              <LuMail className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.email}
-            </a>
+            <Link to="/contacto" className={`flex items-center gap-2 ${claseEnlace}`}>
+              <LuMail className="shrink-0 text-lima" aria-hidden="true" /> Escribinos desde el formulario
+            </Link>
+            <p className="flex items-center gap-2 text-texto-suave">
+              <LuClock className="shrink-0 text-lima" aria-hidden="true" /> {DATOS_CONTACTO.aConfirmar}
+            </p>
           </address>
-        </div>
-
-        <div>
-          <h2 className={claseTitulo}>Horarios</h2>
-          <ul className="space-y-2.5 text-sm text-zinc-200">
-            {DATOS_CONTACTO.horarios.map((item) => (
-              <li key={item.dias}>{item.dias}: {item.horario}</li>
-            ))}
-          </ul>
         </div>
       </div>
 

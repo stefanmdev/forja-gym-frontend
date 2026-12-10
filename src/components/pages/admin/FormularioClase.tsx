@@ -71,29 +71,25 @@ const FormularioClase = ({ clase, alGuardar, alCancelar }: FormularioClaseProps)
         if (vigente) setCargandoServicios(false);
       }
     };
-    void cargarServicios();
+    cargarServicios();
     return () => {
       vigente = false;
     };
   }, [clase, getValues, recargaServicios, setValue]);
 
   const guardar = async (datos: ClaseFormData) => {
-    try {
-      const respuesta = clase ? await editarClase(clase._id, datos) : await crearClase(datos);
-      if (respuesta?.ok) {
-        alertaExito(clase ? "Clase actualizada" : "Clase creada");
-        alGuardar();
-        return;
-      }
-      const erroresBackend = await leerErroresDeCampos(respuesta);
-      erroresBackend.forEach(({ path, msg }) => {
-        if (path && esCampoClase(path)) setError(path, { message: msg });
-      });
-      alertaError("No se pudo guardar la clase", await obtenerMensajeError(respuesta, "Revisá los datos"));
-    } catch (errorGuardado) {
-      console.error(errorGuardado);
-      alertaError("No se pudo guardar la clase", "Ocurrió un error inesperado. Intentá nuevamente.");
+    // Los errores de red ya los maneja el helper: devuelve undefined y obtenerMensajeError lo explica
+    const respuesta = clase ? await editarClase(clase._id, datos) : await crearClase(datos);
+    if (respuesta?.ok) {
+      alertaExito(clase ? "Clase actualizada" : "Clase creada");
+      alGuardar();
+      return;
     }
+    const erroresBackend = await leerErroresDeCampos(respuesta);
+    erroresBackend.forEach(({ path, msg }) => {
+      if (path && esCampoClase(path)) setError(path, { message: msg });
+    });
+    alertaError("No se pudo guardar la clase", await obtenerMensajeError(respuesta, "Revisá los datos"));
   };
 
   // Si la clase editada usa un servicio que ya no existe, se agrega como opción para no perderlo

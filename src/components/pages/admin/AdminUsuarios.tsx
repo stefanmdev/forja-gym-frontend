@@ -19,7 +19,7 @@ const USUARIOS_POR_PAGINA = 15;
 // CRUD de usuarios (mockup 12). La búsqueda, el filtro por plan y la paginación los hace el backend.
 const AdminUsuarios = () => {
   const { usuario: usuarioActual, setUsuario } = useAppContext();
-  const [parametros] = useSearchParams();
+  const [parametros, setParametros] = useSearchParams();
   const [listado, setListado] = useState<ListadoUsuarios | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -30,6 +30,12 @@ const AdminUsuarios = () => {
   const [recarga, setRecarga] = useState(0);
   // null: modal cerrado; "nuevo": crear; un usuario: editarlo. ?nuevo=1 lo abre desde accesos rápidos
   const [edicion, setEdicion] = useState<Usuario | "nuevo" | null>(parametros.get("nuevo") === "1" ? "nuevo" : null);
+
+  // Cierra el modal y quita ?nuevo=1 de la URL: si no, al recargar la página se vuelve a abrir
+  const cerrarModal = () => {
+    setEdicion(null);
+    if (parametros.has("nuevo")) setParametros({}, { replace: true });
+  };
 
   useEffect(() => {
     let vigente = true;
@@ -230,17 +236,17 @@ const AdminUsuarios = () => {
       </div>
 
       {edicion && (
-        <Modal titulo={edicion === "nuevo" ? "Nuevo usuario" : "Editar usuario"} alCerrar={() => setEdicion(null)}>
+        <Modal titulo={edicion === "nuevo" ? "Nuevo usuario" : "Editar usuario"} alCerrar={cerrarModal}>
           <FormularioUsuario
             usuario={edicion === "nuevo" ? undefined : edicion}
             esUsuarioActual={edicion !== "nuevo" && edicion._id === usuarioActual?._id}
             alGuardar={(usuarioGuardado) => {
               // Si el admin editó sus propios datos, se actualiza también la sesión (nombre del encabezado)
               if (usuarioGuardado._id === usuarioActual?._id) setUsuario(usuarioGuardado);
-              setEdicion(null);
+              cerrarModal();
               recargar();
             }}
-            alCancelar={() => setEdicion(null)}
+            alCancelar={cerrarModal}
           />
         </Modal>
       )}

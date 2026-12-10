@@ -1,5 +1,5 @@
 import { useForm, useWatch } from "react-hook-form";
-import { LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
+import { LuClock, LuMail, LuMapPin } from "react-icons/lu";
 import { leerErroresDeCampos, obtenerMensajeError } from "../../helpers/api";
 import { enviarContacto } from "../../helpers/queriesConsultas";
 import type { AsuntoContacto, ContactoFormData } from "../../interfaces/contacto";
@@ -51,11 +51,11 @@ const Contacto = () => {
     alertaError("No pudimos enviar el mensaje", await obtenerMensajeError(respuesta, "Probá de nuevo en unos minutos"));
   };
 
+  // Sin datos inventados: el gimnasio todavía no tiene dirección, teléfono ni horarios reales
   const datosContacto = [
-    { icono: LuMapPin, titulo: "Dirección", texto: DATOS_CONTACTO.direccion },
-    { icono: LuPhone, titulo: "Teléfono y WhatsApp", texto: DATOS_CONTACTO.telefono },
-    { icono: LuMail, titulo: "Email", texto: DATOS_CONTACTO.email },
-    { icono: LuClock, titulo: "Horarios", texto: DATOS_CONTACTO.horarios.map((item) => `${item.dias}: ${item.horario}`).join(" · ") },
+    { icono: LuMapPin, titulo: "Ubicación", texto: DATOS_CONTACTO.ciudad },
+    { icono: LuMail, titulo: "Escribinos", texto: "Completá el formulario y te respondemos por email." },
+    { icono: LuClock, titulo: "Teléfono y horarios", texto: `${DATOS_CONTACTO.aConfirmar}.` },
   ];
 
   return (

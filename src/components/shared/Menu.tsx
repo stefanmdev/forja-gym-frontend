@@ -6,7 +6,7 @@ import { cerrarSesion } from "../../helpers/queriesAuth";
 import { avisoBreve } from "../../utils/alertas";
 import { claseEnlaceMenu } from "../../utils/estilos";
 import Logo from "./Logo";
-import MenuCuenta from "./MenuCuenta.tsx";
+import MenuCuenta from "./MenuCuenta";
 
 const Menu = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -123,6 +123,5 @@ const Menu = () => {
     </header>
   );
 };
-
 
 export default Menu;

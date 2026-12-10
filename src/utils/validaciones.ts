@@ -20,9 +20,6 @@ export const validarDigitosTelefono = (valor: string) => {
   return (cantidadDigitos >= 8 && cantidadDigitos <= 15) || "El teléfono debe tener entre 8 y 15 dígitos";
 };
 
-// URL de imagen: el backend exige https y protocolo explícito
-export const REGEX_URL_HTTPS = /^https:\/\/[^\s/$.?#].[^\s]*$/i;
-
 // Reglas de react-hook-form que se repiten en varios formularios
 export const reglasNombre = (campo: "nombre" | "apellido") => ({
   required: `El ${campo} es obligatorio`,

@@ -1,4 +1,4 @@
-import { useForm, type Path } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { leerErroresDeCampos, obtenerMensajeError } from "../../../helpers/api";
 import { crearServicio, editarServicio } from "../../../helpers/queriesServicios";
 import type { Servicio, ServicioFormData } from "../../../interfaces/servicios";
@@ -14,6 +14,8 @@ interface FormularioServicioProps {
   alGuardar: () => void;
   alCancelar: () => void;
 }
+
+const CAMPOS_SERVICIO = ["nombre", "descripcion", "imagen", "visibleEnHome"] as const;
 
 const FormularioServicio = ({ servicio, alGuardar, alCancelar }: FormularioServicioProps) => {
   const {
@@ -37,7 +39,10 @@ const FormularioServicio = ({ servicio, alGuardar, alCancelar }: FormularioServi
       return;
     }
     const erroresBackend = await leerErroresDeCampos(respuesta);
-    erroresBackend.forEach(({ path, msg }) => setError(path as Path<ServicioFormData>, { message: msg }));
+    erroresBackend.forEach(({ path, msg }) => {
+      const campo = CAMPOS_SERVICIO.find((item) => item === path);
+      if (campo) setError(campo, { message: msg });
+    });
     alertaError("No se pudo guardar el servicio", await obtenerMensajeError(respuesta, "Revisá los datos"));
   };
 

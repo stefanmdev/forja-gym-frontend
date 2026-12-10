@@ -12,24 +12,18 @@ export interface ParametrosProductos {
   limite?: number;
 }
 
+// GET /api/productos es público: no hace falta enviar la cookie
 export const listarProductos = async (parametros: ParametrosProductos = {}) => {
   try {
-    return await fetch(urlProductos + armarQuery({ ...parametros }), { credentials: "include" });
+    return await fetch(urlProductos + armarQuery({ ...parametros }));
   } catch (error) {
     console.error(error);
   }
 };
 
-export const obtenerProductoPorId = async (id: string) => {
-  try {
-    return await fetch(`${urlProductos}/${id}`, { credentials: "include" });
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-const armarFormData = (datos: ProductoFormData | FormData) => {
-  if (datos instanceof FormData) return datos;
+// POST y PUT reciben multipart/form-data porque pueden llevar la imagen (campo "imagen" de Multer).
+// No se define Content-Type: el navegador lo arma con el boundary del FormData.
+const armarFormData = (datos: ProductoFormData) => {
   const formData = new FormData();
   formData.append("nombre", datos.nombre);
   formData.append("descripcion", datos.descripcion);
@@ -39,13 +33,12 @@ const armarFormData = (datos: ProductoFormData | FormData) => {
   formData.append("destacado", String(datos.destacado));
   formData.append("activo", String(datos.activo));
   const archivo = datos.imagen?.[0];
-  if (archivo) {
-    formData.append("imagen", archivo);
-  }
+  if (archivo) formData.append("imagen", archivo);
   return formData;
 };
 
-export const crearProducto = async (datos: ProductoFormData | FormData) => {
+// POST, PUT y DELETE piden la cookie de un admin: sin sesión responden 401 y con un usuario común, 403
+export const crearProducto = async (datos: ProductoFormData) => {
   try {
     return await fetch(urlProductos, {
       method: "POST",
@@ -57,7 +50,7 @@ export const crearProducto = async (datos: ProductoFormData | FormData) => {
   }
 };
 
-export const editarProducto = async (id: string, datos: ProductoFormData | FormData) => {
+export const editarProducto = async (id: string, datos: ProductoFormData) => {
   try {
     return await fetch(`${urlProductos}/${id}`, {
       method: "PUT",
@@ -68,7 +61,6 @@ export const editarProducto = async (id: string, datos: ProductoFormData | FormD
     console.error(error);
   }
 };
-
 
 export const borrarProducto = async (id: string) => {
   try {

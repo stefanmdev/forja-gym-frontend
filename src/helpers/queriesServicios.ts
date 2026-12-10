@@ -23,24 +23,21 @@ export const listarServicios = async (parametros: ParametrosServicios = {}) => {
   }
 };
 
-// Arma el cuerpo multipart/form-data (PR #13): si ya viene un FormData lo usa directo;
-// si viene ServicioFormData, los campos van como texto y la imagen, solo si se eligió un archivo, en "imagen".
-const armarFormData = (datos: ServicioFormData | FormData) => {
-  if (datos instanceof FormData) return datos;
+// Arma el cuerpo multipart/form-data: los campos van como texto y la imagen,
+// solo si se eligió un archivo, en "imagen" (el campo que espera Multer).
+const armarFormData = (datos: ServicioFormData) => {
   const formData = new FormData();
   formData.append("nombre", datos.nombre);
   formData.append("descripcion", datos.descripcion);
   formData.append("visibleEnHome", String(datos.visibleEnHome));
   const archivo = datos.imagen?.[0];
-  if (archivo) {
-    formData.append("imagen", archivo);
-  }
+  if (archivo) formData.append("imagen", archivo);
   return formData;
 };
 
 // POST /api/servicios -> 201 { mensaje, servicio }, 409 si el nombre existe,
 // 400 de validación (array) o de la imagen ({ mensaje })
-export const crearServicio = async (datos: ServicioFormData | FormData) => {
+export const crearServicio = async (datos: ServicioFormData) => {
   try {
     return await fetch(urlServicios, {
       method: "POST",
@@ -55,7 +52,7 @@ export const crearServicio = async (datos: ServicioFormData | FormData) => {
 
 // PUT /api/servicios/:id -> 200 { mensaje, servicio }, 404 o 409 si el nombre existe.
 // Sin archivo nuevo, el backend conserva la imagen actual.
-export const editarServicio = async (id: string, datos: ServicioFormData | FormData) => {
+export const editarServicio = async (id: string, datos: ServicioFormData) => {
   try {
     return await fetch(`${urlServicios}/${id}`, {
       method: "PUT",
@@ -67,7 +64,7 @@ export const editarServicio = async (id: string, datos: ServicioFormData | FormD
   }
 };
 
-// DELETE /api/servicios/:id -> 200 { mensaje } o 404
+// DELETE /api/servicios/:id -> 200 { mensaje }, 404 o 409 si el servicio tiene clases
 export const borrarServicio = async (id: string) => {
   try {
     return await fetch(`${urlServicios}/${id}`, { method: "DELETE", credentials: "include" });

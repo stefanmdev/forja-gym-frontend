@@ -21,7 +21,7 @@ import AdminServicios from "./components/pages/admin/AdminServicios";
 import AdminUsuarios from "./components/pages/admin/AdminUsuarios";
 import Dashboard from "./components/pages/admin/Dashboard";
 
-// Rutas acordadas por el grupo. Cada página se completa en la rama de su funcionalidad.
+// Rutas acordadas por el grupo (ver CLAUDE.md del proyecto: públicas, con sesión y de administración)
 function App() {
   return (
     <AppProvider>
