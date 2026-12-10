@@ -40,7 +40,7 @@ const Nosotros = () => (
                 loading="lazy"
               />
             ) : (
-              <div className="flex size-24 items-center justify-center rounded-full border border-borde bg-superficie-2  font-titulo text-3xl font-bold text-zinc-200">
+              <div className="flex size-24 items-center justify-center rounded-full border border-borde bg-superficie-2 font-titulo text-3xl font-bold text-zinc-200">
                 {obtenerIniciales(nombre, apellido)}
               </div>
             )}

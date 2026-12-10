@@ -14,7 +14,7 @@ import FormularioServicio from "./FormularioServicio";
 const SERVICIOS_POR_PAGINA = 9;
 
 const AdminServicios = () => {
-  const [parametros] = useSearchParams();
+  const [parametros, setParametros] = useSearchParams();
   const [listado, setListado] = useState<ListadoServicios | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -24,6 +24,12 @@ const AdminServicios = () => {
   const [recarga, setRecarga] = useState(0);
   // null: modal cerrado; "nuevo": crear; un servicio: editarlo. ?nuevo=1 lo abre desde accesos rápidos
   const [edicion, setEdicion] = useState<Servicio | "nuevo" | null>(parametros.get("nuevo") === "1" ? "nuevo" : null);
+
+  // Cierra el modal y quita ?nuevo=1 de la URL: si no, al recargar la página se vuelve a abrir
+  const cerrarModal = () => {
+    setEdicion(null);
+    if (parametros.has("nuevo")) setParametros({}, { replace: true });
+  };
 
   useEffect(() => {
     let vigente = true;
@@ -82,7 +88,7 @@ const AdminServicios = () => {
   };
 
   const alGuardar = () => {
-    setEdicion(null);
+    cerrarModal();
     recargar();
   };
 
@@ -175,11 +181,11 @@ const AdminServicios = () => {
       </div>
 
       {edicion && (
-        <Modal titulo={edicion === "nuevo" ? "Nuevo servicio" : "Editar servicio"} alCerrar={() => setEdicion(null)}>
+        <Modal titulo={edicion === "nuevo" ? "Nuevo servicio" : "Editar servicio"} alCerrar={cerrarModal}>
           <FormularioServicio
             servicio={edicion === "nuevo" ? undefined : edicion}
             alGuardar={alGuardar}
-            alCancelar={() => setEdicion(null)}
+            alCancelar={cerrarModal}
           />
         </Modal>
       )}

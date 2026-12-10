@@ -16,7 +16,7 @@ import FormularioProducto from "./FormularioProducto";
 const PRODUCTOS_POR_PAGINA = 10;
 
 const AdminProductos = () => {
-  const [parametros] = useSearchParams();
+  const [parametros, setParametros] = useSearchParams();
   const [listado, setListado] = useState<ListadoProductos | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -30,34 +30,33 @@ const AdminProductos = () => {
   const [edicion, setEdicion] = useState<Producto | "nuevo" | null>(parametros.get("nuevo") === "1" ? "nuevo" : null);
   const [cambiandoId, setCambiandoId] = useState("");
 
+  // Cierra el modal y quita ?nuevo=1 de la URL: si no, al recargar la página se vuelve a abrir
+  const cerrarModal = () => {
+    setEdicion(null);
+    if (parametros.has("nuevo")) setParametros({}, { replace: true });
+  };
+
   useEffect(() => {
     let vigente = true;
     const cargarProductos = async () => {
-      try {
-        const respuesta = await listarProductos({
-          termino,
-          categoria,
-          activo: estado === "" ? undefined : estado === "true",
-          pagina,
-          limite: PRODUCTOS_POR_PAGINA,
-        });
-        if (!vigente) return;
-        if (respuesta?.ok) {
-          const datos = (await respuesta.json()) as ListadoProductos;
-          if (!vigente) return;
-          setListado(datos);
-          setError("");
-        } else {
-          setError(await obtenerMensajeError(respuesta, "No se pudieron cargar los productos"));
-        }
-      } catch (errorCarga) {
-        console.error(errorCarga);
-        if (vigente) setError("No se pudieron cargar los productos. Intentá nuevamente.");
-      } finally {
-        if (vigente) setCargando(false);
+      const respuesta = await listarProductos({
+        termino,
+        categoria,
+        activo: estado === "" ? undefined : estado === "true",
+        pagina,
+        limite: PRODUCTOS_POR_PAGINA,
+      });
+      if (!vigente) return;
+      if (respuesta?.ok) {
+        const datos: ListadoProductos = await respuesta.json();
+        setListado(datos);
+        setError("");
+      } else {
+        setError(await obtenerMensajeError(respuesta, "No se pudieron cargar los productos"));
       }
+      setCargando(false);
     };
-    void cargarProductos();
+    cargarProductos();
     return () => {
       vigente = false;
     };
@@ -79,7 +78,6 @@ const AdminProductos = () => {
     if (textoBuscador.trim() === termino && pagina === 1) return;
     aplicarFiltro(() => setTermino(textoBuscador.trim()));
   };
-
 
   const cambiarActivo = async (producto: Producto) => {
     setCambiandoId(producto._id);
@@ -218,7 +216,7 @@ const AdminProductos = () => {
                           <div className="min-w-0">
                             <p className="flex items-center gap-1.5 font-semibold text-white">
                               {producto.nombre}
-                              {producto.destacado && <LuStar className="text-lima" aria-label="Destacado" />}
+                              {producto.destacado && <LuStar className="text-lima" role="img" aria-label="Destacado" />}
                             </p>
                             <p className="max-w-64 truncate text-xs text-texto-suave">{producto.descripcion}</p>
                           </div>
@@ -231,6 +229,7 @@ const AdminProductos = () => {
                         <Interruptor
                           etiqueta={producto.activo ? "Activo" : "Oculto"}
                           checked={producto.activo}
+                          aria-label={`Mostrar ${producto.nombre} en la tienda`}
                           disabled={cambiandoId === producto._id}
                           onChange={() => cambiarActivo(producto)}
                         />
@@ -271,14 +270,14 @@ const AdminProductos = () => {
       </div>
 
       {edicion && (
-        <Modal titulo={edicion === "nuevo" ? "Nuevo producto" : "Editar producto"} alCerrar={() => setEdicion(null)}>
+        <Modal titulo={edicion === "nuevo" ? "Nuevo producto" : "Editar producto"} alCerrar={cerrarModal}>
           <FormularioProducto
             producto={edicion === "nuevo" ? undefined : edicion}
             alGuardar={() => {
-              setEdicion(null);
+              cerrarModal();
               recargar();
             }}
-            alCancelar={() => setEdicion(null)}
+            alCancelar={cerrarModal}
           />
         </Modal>
       )}

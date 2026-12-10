@@ -6,14 +6,15 @@ import fotoSamuel from "../assets/equipo/samuel-gallardo.jpg";
 import fotoStefan from "../assets/equipo/stefan-dios.jpg";
 import fotoFlor from "../assets/equipo/flor-molina.jpg";
 
+// Ciudad del gimnasio: se muestra en el Footer y en Contacto, y se usa para el clima
+const CIUDAD = "San Miguel de Tucumán";
+
+// Datos de contacto. FORJA GYM es un proyecto académico: el gimnasio no tiene dirección,
+// teléfono, email ni horarios reales, así que no se inventan. Se muestra la ciudad y el
+// formulario de contacto es el canal para escribir. Cuando existan los datos, se cargan acá.
 export const DATOS_CONTACTO = {
-  direccion: "Av. Forja 1234, San Miguel de Tucumán",
-  telefono: "+54 9 381 000-0000",
-  email: "contacto@forjagym.example",
-  horarios: [
-    { dias: "Lunes a viernes", horario: "07:00 a 22:00" },
-    { dias: "Sábados", horario: "08:00 a 13:00" },
-  ],
+  ciudad: CIUDAD,
+  aConfirmar: "Dirección, teléfono y horarios a confirmar",
   // ⏳ Reemplazar por los enlaces reales. Mientras tanto llevan a la página 404,
   // como pide la consigna para los enlaces sin funcionalidad.
   redes: {
@@ -25,7 +26,7 @@ export const DATOS_CONTACTO = {
 
 // Ubicación del gimnasio para consultar el clima (Open-Meteo)
 export const UBICACION_CLIMA = {
-  ciudad: "San Miguel de Tucumán",
+  ciudad: CIUDAD,
   latitud: -26.8083,
   longitud: -65.2176,
 };

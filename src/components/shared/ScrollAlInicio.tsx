@@ -8,7 +8,8 @@ const ScrollAlInicio = () => {
 
   useEffect(() => {
     if (hash) {
-      document.querySelector(hash)?.scrollIntoView();
+      // getElementById y no querySelector: un hash como #123 no es un selector válido y rompería la página
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
       return;
     }
     window.scrollTo(0, 0);

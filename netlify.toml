@@ -1,0 +1,27 @@
+# Configuración del despliegue en Netlify
+
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  # Netlify usa pnpm porque existe pnpm-lock.yaml, con la versión de "packageManager" de package.json
+  NODE_VERSION = "22"
+
+# Proxy de la API: el navegador llama a /api en el mismo dominio de Netlify y Netlify reenvía
+# la petición al backend de Render. Así la cookie de sesión es del mismo sitio (sameSite "lax"
+# alcanza) y el navegador no hace peticiones CORS.
+# En Netlify no se define VITE_API_URL: sin esa variable, el frontend usa "/api".
+[[redirects]]
+  from = "/api/*"
+  to = "https://forja-gym-backend.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# SPA: cualquier otra ruta (/tienda, /admin/clases, etc.) carga index.html
+# y React Router decide qué página mostrar (incluida la 404).
+# Sin force, los archivos que existen en dist (JS, CSS, imágenes) se sirven primero.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

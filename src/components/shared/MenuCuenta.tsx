@@ -42,6 +42,8 @@ const MenuCuenta = ({ usuario, alCerrarSesion }: MenuCuentaProps) => {
         onClick={() => setAbierto(!abierto)}
         aria-expanded={abierto}
         aria-haspopup="menu"
+        // En el celular solo se ven las iniciales: el nombre accesible incluye el nombre completo
+        aria-label={`Mi cuenta: ${usuario.nombre} ${usuario.apellido}`}
         className="flex items-center gap-2 rounded-full border border-borde py-1 pr-3 pl-1 text-sm font-semibold text-white hover:border-zinc-500"
       >
         <span className="flex size-8 items-center justify-center rounded-full bg-superficie-2 text-xs">

@@ -3,7 +3,7 @@ import { URL_API, armarQuery } from "./api";
 
 const urlClases = `${URL_API}/clases`;
 
-// CRUD de clases POST, PUT y DELETE piden la cookie de un admin:
+// CRUD de clases. POST, PUT y DELETE piden la cookie de un admin:
 // sin sesión responden 401 y con un usuario común, 403.
 
 export interface ParametrosClases {
