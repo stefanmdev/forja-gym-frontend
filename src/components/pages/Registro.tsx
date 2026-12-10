@@ -64,7 +64,7 @@ const Registro = () => {
   };
 
   return (
-    <PanelAutenticacion titulo="Sumate a Forja" subtitulo="Creá tu cuenta para reservar clases online y comprar en la tienda." textoFoto="Foto: clase grupal">
+    <PanelAutenticacion titulo="Sumate a Forja" subtitulo="Creá tu cuenta para reservar clases online y comprar en la tienda.">
       {emailRegistrado ? (
         <>
           {mensajeRegistro && (

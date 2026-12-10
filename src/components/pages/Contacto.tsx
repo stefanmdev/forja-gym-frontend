@@ -1,5 +1,5 @@
 import { useForm, useWatch } from "react-hook-form";
-import { LuClock, LuMail, LuMapPin } from "react-icons/lu";
+import { LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 import { leerErroresDeCampos, obtenerMensajeError } from "../../helpers/api";
 import { enviarContacto } from "../../helpers/queriesConsultas";
 import type { AsuntoContacto, ContactoFormData } from "../../interfaces/contacto";
@@ -10,7 +10,8 @@ import { REGEX_NOMBRE, REGEX_TELEFONO, reglasEmail, validarDigitosTelefono } fro
 import { Campo } from "../shared/Campos";
 import EncabezadoSeccion from "../shared/EncabezadoSeccion";
 import { RedesSociales } from "../shared/Footer";
-import { FotoPlaceholder } from "../shared/FotoPlaceholder";
+// Mapa simulado en SVG, guardado en el proyecto: no usa APIs de mapas ni servicios externos
+import mapaUbicacion from "../../assets/contacto/mapa-ubicacion.svg";
 
 const ASUNTOS: AsuntoContacto[] = ["Consulta general", "Planes", "Clases", "Tienda", "Otro"];
 const MAXIMO_MENSAJE = 500;
@@ -51,11 +52,12 @@ const Contacto = () => {
     alertaError("No pudimos enviar el mensaje", await obtenerMensajeError(respuesta, "Probá de nuevo en unos minutos"));
   };
 
-  // Sin datos inventados: el gimnasio todavía no tiene dirección, teléfono ni horarios reales
+  // Los mismos datos del Footer (utils/datosGimnasio.ts), como texto
   const datosContacto = [
-    { icono: LuMapPin, titulo: "Ubicación", texto: DATOS_CONTACTO.ciudad },
-    { icono: LuMail, titulo: "Escribinos", texto: "Completá el formulario y te respondemos por email." },
-    { icono: LuClock, titulo: "Teléfono y horarios", texto: `${DATOS_CONTACTO.aConfirmar}.` },
+    { icono: LuMapPin, titulo: "Dirección", texto: DATOS_CONTACTO.direccion },
+    { icono: LuPhone, titulo: "Celular", texto: DATOS_CONTACTO.celular },
+    { icono: LuMail, titulo: "Email", texto: DATOS_CONTACTO.email },
+    { icono: LuClock, titulo: "Horarios", texto: DATOS_CONTACTO.horarios.map((item) => `${item.dias}: ${item.horario}`).join(" · ") },
   ];
 
   return (
@@ -149,7 +151,14 @@ const Contacto = () => {
             ))}
             <RedesSociales />
           </div>
-          <FotoPlaceholder texto="Mapa de ubicación" className="aspect-4/3 w-full rounded-2xl border border-borde" />
+          <img
+            src={mapaUbicacion}
+            alt={`Mapa ilustrativo con la ubicación de FORJA GYM: ${DATOS_CONTACTO.direccion}`}
+            width={400}
+            height={300}
+            loading="lazy"
+            className="aspect-4/3 w-full rounded-2xl border border-borde object-cover"
+          />
         </aside>
       </div>
     </section>

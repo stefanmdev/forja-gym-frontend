@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <title>Mapa ilustrativo de la ubicación de FORJA GYM</title>
+  <!-- Mapa simulado: no representa calles reales. Colores de la paleta del sitio. -->
+  <!-- Fondo (manzanas) y plaza -->
+  <rect width="400" height="300" fill="#171b20"/>
+  <rect x="262" y="196" width="104" height="74" rx="6" fill="#16241b"/>
+  <g fill="#1f3a28">
+    <circle cx="284" cy="216" r="7"/>
+    <circle cx="306" cy="248" r="9"/>
+    <circle cx="338" cy="222" r="8"/>
+    <circle cx="350" cy="254" r="6"/>
+  </g>
+
+  <!-- Calles secundarias -->
+  <g stroke="#262a31" stroke-width="10" stroke-linecap="square">
+    <line x1="0" y1="62" x2="400" y2="62"/>
+    <line x1="0" y1="280" x2="400" y2="280"/>
+    <line x1="70" y1="0" x2="70" y2="300"/>
+    <line x1="160" y1="0" x2="160" y2="300"/>
+    <line x1="250" y1="0" x2="250" y2="300"/>
+    <line x1="376" y1="0" x2="376" y2="300"/>
+    <line x1="0" y1="250" x2="160" y2="120"/>
+  </g>
+
+  <!-- Avenida principal con línea central -->
+  <line x1="0" y1="178" x2="400" y2="178" stroke="#343941" stroke-width="20"/>
+  <line x1="0" y1="178" x2="400" y2="178" stroke="#4b515b" stroke-width="1.5" stroke-dasharray="10 9"/>
+  <text x="24" y="201" fill="#9aa0a8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">AV. FORJA</text>
+  <text x="314" y="242" fill="#6a9c78" font-family="system-ui, sans-serif" font-size="9" font-weight="600" letter-spacing="1" text-anchor="middle">PLAZA</text>
+
+  <!-- Norte -->
+  <g transform="translate(368 38)" fill="#9aa0a8" font-family="system-ui, sans-serif">
+    <circle r="13" fill="#0a0b0d" stroke="#262a31"/>
+    <path d="M0 -8 L4 3 L0 1 L-4 3 Z"/>
+    <text y="-17" font-size="8" font-weight="700" text-anchor="middle">N</text>
+  </g>
+
+  <!-- Marcador de FORJA GYM sobre la avenida -->
+  <circle cx="200" cy="176" r="26" fill="#c8f135" opacity="0.12"/>
+  <circle cx="200" cy="176" r="14" fill="#c8f135" opacity="0.2"/>
+  <ellipse cx="200" cy="178" rx="7" ry="3" fill="#000" opacity="0.5"/>
+  <path d="M200 178 C 190 162 182 154 182 142 a18 18 0 1 1 36 0 c0 12 -8 20 -18 36 z" fill="#c8f135" stroke="#0a0b0d" stroke-width="2"/>
+  <circle cx="200" cy="142" r="7" fill="#0a0b0d"/>
+
+  <!-- Etiqueta -->
+  <rect x="224" y="112" width="118" height="32" rx="9" fill="#0a0b0d" stroke="#c8f135" stroke-width="1.5"/>
+  <text x="283" y="133" fill="#c8f135" font-family="system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="1.5" text-anchor="middle">FORJA GYM</text>
+</svg>

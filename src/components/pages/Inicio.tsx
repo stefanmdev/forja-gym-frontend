@@ -9,7 +9,8 @@ import SeccionProductosDestacados from "../services/SeccionProductosDestacados";
 import SeccionServicios from "../services/SeccionServicios";
 import Clima from "../shared/Clima";
 import EncabezadoSeccion from "../shared/EncabezadoSeccion";
-import { FotoPlaceholder } from "../shared/FotoPlaceholder";
+// Foto ilustrativa de Unsplash (Licencia Unsplash), guardada en el proyecto
+import fotoPortada from "../../assets/inicio/portada-entrenamiento-barra.webp";
 
 const BENEFICIOS = [
   { icono: LuCalendarDays, titulo: "Reservá online", texto: "Elegí día y horario de tu clase sin pasar por recepción." },
@@ -43,7 +44,14 @@ const Inicio = () => (
         </div>
       </div>
       <div className="relative">
-        <FotoPlaceholder texto="Foto principal: entrenamiento con barra" className="aspect-4/3 w-full rounded-3xl border border-borde" />
+        {/* Sin loading="lazy": es la primera imagen que se ve al entrar */}
+        <img
+          src={fotoPortada}
+          alt="Mujer haciendo una sentadilla con barra, acompañada por su entrenador"
+          width={1200}
+          height={900}
+          className="aspect-4/3 w-full rounded-3xl border border-borde object-cover"
+        />
         <div className="relative -mt-12 px-4 sm:absolute sm:bottom-8 sm:-left-6 sm:mt-0 sm:px-0">
           <Clima />
         </div>
@@ -91,7 +99,14 @@ const Inicio = () => (
       <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
         {PROFESORES.map((profesor) => (
           <article key={profesor.nombre} className="tarjeta overflow-hidden">
-            <FotoPlaceholder texto={`Foto de ${profesor.nombre}`} className="aspect-4/5 w-full" />
+            <img
+              src={profesor.foto}
+              alt={`${profesor.nombre}, profe de ${profesor.especialidad.toLowerCase()}`}
+              width={480}
+              height={600}
+              loading="lazy"
+              className="aspect-4/5 w-full object-cover"
+            />
             <div className="p-4">
               <h3 className="font-sans text-base font-semibold tracking-normal text-white normal-case">{profesor.nombre}</h3>
               <p className="text-sm font-medium text-lima">{profesor.especialidad}</p>
