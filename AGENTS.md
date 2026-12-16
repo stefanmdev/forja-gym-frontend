@@ -15,7 +15,7 @@ Un cambio está verificado cuando `pnpm lint` y `pnpm build` terminan sin errore
 
 ## Arquitectura
 
-- `App.tsx`: todas las rutas. `ProtectorRutas` protege las que requieren sesión y, con `soloAdmin`, las de `/admin`.
+- `App.tsx`: estructura general (contexto, router y `LayoutPublico`). Las rutas están en `routes/`: `rutasPublicas`, `rutasProtegidas` y `rutasAdmin`, que son constantes con `<Route>`, no componentes. `ProtectorRutas` protege las que requieren sesión y, con `soloAdmin`, las de `/admin`.
 - `context/`: `AppContext` y `AppProvider` con la sesión (`usuario`, de `GET /api/auth/perfil`) y el carrito (`itemsCarrito`, de `GET /api/carrito`).
 - `helpers/`: una función por endpoint en `queries<Recurso>.ts`. Cada una devuelve el `Response` de `fetch` o `undefined` si no hubo conexión. Los errores se leen con `obtenerMensajeError` y `leerErroresDeCampos` de `api.ts`.
 - `components/pages/` (páginas), `pages/admin/` (panel), `services/` (componentes de cada funcionalidad) y `shared/` (layouts y componentes reutilizables).
