@@ -1,6 +1,6 @@
 # FORJA GYM · Frontend
 
-Sitio web de **FORJA GYM**, un gimnasio con registro de usuarios, reserva de clases, tienda con carrito y pagos con Mercado Pago. Es el Proyecto Final del Módulo 03 de RollingCode School, desarrollado por el Grupo 1.
+Sitio web de **FORJA GYM**, un gimnasio con registro de usuarios, reserva de clases, tienda con carrito y pagos con Mercado Pago.
 
 |                                       |                                                            |
 | ------------------------------------- | ---------------------------------------------------------- |
@@ -86,8 +86,9 @@ src/
 ├── context/          # Estado global: sesión y carrito
 ├── helpers/          # Peticiones a la API
 ├── interfaces/       # Tipos de TypeScript
+├── routes/           # Rutas públicas, protegidas y de administración
 ├── utils/            # Datos fijos, validaciones y formato
-└── App.tsx           # Rutas
+└── App.tsx           # Estructura general: contexto, router y layouts
 ```
 
 ## Rutas
