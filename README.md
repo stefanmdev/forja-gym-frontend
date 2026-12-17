@@ -14,7 +14,7 @@ Sitio web de **FORJA GYM**, un gimnasio con registro de usuarios, reserva de cla
 **Sitio público**
 
 - Inicio con planes, servicios, productos destacados, profesores, testimonios, clima actual (Open-Meteo) y publicidad de marcas.
-- Detalle de cada plan con formulario de consulta.
+- Detalle de cada plan con foto y formulario de consulta.
 - Tienda con búsqueda, filtro por categoría, orden y paginación.
 - Carrito guardado en la base, también sin iniciar sesión.
 - Contacto, Acerca de nosotros y página 404.
@@ -81,8 +81,8 @@ src/
 │   ├── pages/        # Páginas del sitio
 │   │   └── admin/    # Panel de administración
 │   ├── routes/       # Protección de rutas por sesión y rol
-│   ├── services/     # Componentes de cada funcionalidad
-│   └── shared/       # Layouts, menú, footer y componentes reutilizables
+│   ├── services/     # Componentes de cada funcionalidad: filas, tarjetas, formularios y secciones
+│   └── shared/       # Layouts, menú, footer y componentes reutilizables (buscador, modal, paginación)
 ├── context/          # Estado global: sesión y carrito
 ├── helpers/          # Peticiones a la API
 ├── interfaces/       # Tipos de TypeScript

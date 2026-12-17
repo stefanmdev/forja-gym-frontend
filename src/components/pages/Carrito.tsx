@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { LuArrowLeft, LuArrowRight, LuLock, LuMinus, LuPlus, LuShoppingCart, LuStore, LuTrash2 } from "react-icons/lu";
+import { LuArrowLeft, LuShoppingCart, LuStore } from "react-icons/lu";
 import { useAppContext } from "../../context/AppContext";
 import { obtenerMensajeError } from "../../helpers/api";
 import { agregarAlCarrito, eliminarDelCarrito, restarDelCarrito, vaciarCarrito } from "../../helpers/queriesCarrito";
 import { crearPedido } from "../../helpers/queriesPedidos";
 import type { ItemCarrito } from "../../interfaces/carrito";
 import { alertaError, confirmarAccion } from "../../utils/alertas";
-import { formatearPrecio } from "../../utils/formateador";
+import FilaCarrito from "../services/FilaCarrito";
+import ResumenCarrito from "../services/ResumenCarrito";
 import { Cargando } from "../shared/Estados";
-import Imagen from "../shared/FotoPlaceholder";
 
 // Carrito (mockup 03). Se ve y se modifica sin iniciar sesión, pero para pagar hay que
 // iniciarla: el backend crea el pedido con el carrito guardado y los precios de la base.
@@ -91,62 +91,16 @@ const Carrito = () => {
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
           <div className="space-y-6">
             <ul className="space-y-3">
-              {itemsCarrito.map((item) => {
-                const ocupado = procesandoId !== "";
-                return (
-                  <li key={item._id} className="tarjeta flex flex-wrap items-center gap-4 p-4 sm:flex-nowrap">
-                    <Imagen key={item.imagen} src={item.imagen} alt={item.nombre} className="size-20 shrink-0 rounded-xl" textoAlternativo="" />
-                    <div className="min-w-0 grow basis-40">
-                      <h2 className="font-sans text-base font-semibold tracking-normal text-white normal-case">{item.nombre}</h2>
-                      <p className="text-sm text-texto-suave">{formatearPrecio(item.precio)} c/u</p>
-                      {item.stock === 0 ? (
-                        <p className="mt-1 text-xs font-semibold text-red-400">Sin stock: quitalo para poder pagar.</p>
-                      ) : (
-                        item.cantidad > item.stock && (
-                          <p className="mt-1 text-xs font-semibold text-red-400">
-                            Solo {item.stock === 1 ? "queda 1 unidad" : `quedan ${item.stock} unidades`}: restá la cantidad.
-                          </p>
-                        )
-                      )}
-                    </div>
-                    <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
-                      <div className="flex items-center rounded-lg border border-borde" role="group" aria-label={`Cantidad de ${item.nombre}`}>
-                        <button
-                          type="button"
-                          className="flex size-9 items-center justify-center text-zinc-300 hover:text-white disabled:opacity-40"
-                          disabled={ocupado}
-                          onClick={() => actualizar(item._id, () => restarDelCarrito(item._id), "No pudimos restar el producto")}
-                          aria-label={`Restar una unidad de ${item.nombre}`}
-                        >
-                          <LuMinus aria-hidden="true" />
-                        </button>
-                        <span className="w-8 text-center font-semibold text-white" aria-live="polite">
-                          {item.cantidad}
-                        </span>
-                        <button
-                          type="button"
-                          className="flex size-9 items-center justify-center text-zinc-300 hover:text-white disabled:opacity-40"
-                          disabled={ocupado || item.cantidad >= item.stock}
-                          onClick={() => actualizar(item._id, () => agregarAlCarrito(item._id), "No pudimos sumar el producto")}
-                          aria-label={`Sumar una unidad de ${item.nombre}`}
-                        >
-                          <LuPlus aria-hidden="true" />
-                        </button>
-                      </div>
-                      <p className="w-28 text-right font-semibold text-white">{formatearPrecio(item.precio * item.cantidad)}</p>
-                      <button
-                        type="button"
-                        className="btn-icono border-red-500/40 text-red-400 hover:border-red-500 hover:text-red-300"
-                        disabled={ocupado}
-                        onClick={() => actualizar(item._id, () => eliminarDelCarrito(item._id), "No pudimos quitar el producto")}
-                        aria-label={`Quitar ${item.nombre} del carrito`}
-                      >
-                        <LuTrash2 aria-hidden="true" />
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
+              {itemsCarrito.map((item) => (
+                <FilaCarrito
+                  key={item._id}
+                  item={item}
+                  ocupado={procesandoId !== ""}
+                  alRestar={() => actualizar(item._id, () => restarDelCarrito(item._id), "No pudimos restar el producto")}
+                  alSumar={() => actualizar(item._id, () => agregarAlCarrito(item._id), "No pudimos sumar el producto")}
+                  alQuitar={() => actualizar(item._id, () => eliminarDelCarrito(item._id), "No pudimos quitar el producto")}
+                />
+              ))}
             </ul>
             <div className="flex justify-end">
               <button type="button" onClick={vaciar} disabled={procesandoId !== ""} className="text-sm font-semibold text-red-400 hover:text-red-300 disabled:opacity-50">
@@ -169,52 +123,15 @@ const Carrito = () => {
             </div>
           </div>
 
-          <aside className="tarjeta p-6 lg:sticky lg:top-24">
-            <h2 className="text-3xl text-white">Resumen</h2>
-            <dl className="mt-4 space-y-3 border-b border-borde pb-4 text-sm">
-              <div className="flex justify-between gap-3">
-                <dt className="text-zinc-300">Productos ({cantidadProductos})</dt>
-                <dd className="text-white">{formatearPrecio(total)}</dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-zinc-300">Retiro en recepción</dt>
-                <dd className="font-semibold text-lima">Sin cargo</dd>
-              </div>
-            </dl>
-            <div className="mt-4 flex items-end justify-between gap-3">
-              <p className="font-semibold text-white">Total</p>
-              <p className="font-titulo text-4xl font-bold text-white">{formatearPrecio(total)}</p>
-            </div>
-
-            {usuario ? (
-              <>
-                <button type="button" onClick={pagar} disabled={pagando || hayFaltantes || procesandoId !== ""} className="btn-primario mt-5 w-full py-3">
-                  {pagando ? "Conectando con Mercado Pago..." : "Pagar con Mercado Pago"} <LuArrowRight aria-hidden="true" />
-                </button>
-                <p className="mt-4 text-xs text-texto-suave">
-                  {hayFaltantes
-                    ? "Ajustá las cantidades marcadas en rojo para poder pagar."
-                    : "Te llevamos a Mercado Pago para pagar de forma segura. Después volvés acá para ver el estado de tu pedido."}
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="mt-5 flex gap-2 rounded-xl border border-lima/30 bg-lima/5 p-3 text-sm text-zinc-300">
-                  <LuLock className="mt-0.5 shrink-0 text-lima" aria-hidden="true" />
-                  <span>
-                    <strong className="text-white">Para pagar tenés que iniciar sesión.</strong> Tu carrito queda guardado y volvés acá con los mismos
-                    productos.
-                  </span>
-                </p>
-                <Link to="/login" state={{ desde: "/carrito" }} className="btn-primario mt-4 w-full py-3">
-                  Iniciar sesión para pagar
-                </Link>
-                <Link to="/registro" className="btn-secundario mt-3 w-full py-3">
-                  Crear cuenta
-                </Link>
-              </>
-            )}
-          </aside>
+          <ResumenCarrito
+            cantidadProductos={cantidadProductos}
+            total={total}
+            haySesion={usuario !== null}
+            hayFaltantes={hayFaltantes}
+            ocupado={procesandoId !== ""}
+            pagando={pagando}
+            alPagar={pagar}
+          />
         </div>
       )}
     </section>
