@@ -1,4 +1,8 @@
 import type { Plan } from "../interfaces/usuarios";
+// Fotos de Unsplash que ya usa el sitio (portada, acceso y profesores)
+import fotoSala from "../assets/autenticacion/sala-musculacion.webp";
+import fotoEntrenamiento from "../assets/inicio/portada-entrenamiento-barra.webp";
+import fotoClase from "../assets/profesores/carla-medina.webp";
 
 // Los planes son fijos en el código (decisión del grupo): no hay CRUD de planes.
 // El slug coincide con el valor del enum PLANES del backend.
@@ -11,6 +15,9 @@ export interface InfoPlan {
   incluye: string[];
   idealPara: string;
   destacado: boolean;
+  foto: string;
+  // Texto alternativo de la foto
+  textoFoto: string;
 }
 
 export const PLANES_INFO: InfoPlan[] = [
@@ -22,6 +29,8 @@ export const PLANES_INFO: InfoPlan[] = [
     incluye: ["Acceso a la sala de musculación", "Rutina inicial con un profe", "Horario libre"],
     idealPara: "Quienes quieren ganar fuerza con su propia rutina, en el horario que les quede cómodo.",
     destacado: false,
+    foto: fotoSala,
+    textoFoto: "Sala de musculación con máquinas y pesas",
   },
   {
     slug: "full",
@@ -37,6 +46,8 @@ export const PLANES_INFO: InfoPlan[] = [
     idealPara:
       "Quienes quieren combinar fuerza en la sala con clases grupales durante toda la semana, en un solo plan.",
     destacado: true,
+    foto: fotoEntrenamiento,
+    textoFoto: "Mujer haciendo una sentadilla con barra, acompañada por su entrenador",
   },
   {
     slug: "solo-clases",
@@ -46,6 +57,8 @@ export const PLANES_INFO: InfoPlan[] = [
     incluye: ["Acceso a todas las clases grupales", "Reserva online de turnos", "Funcional, spinning, yoga y más"],
     idealPara: "Quienes disfrutan entrenar acompañados y prefieren una agenda de clases guiadas.",
     destacado: false,
+    foto: fotoClase,
+    textoFoto: "Profesora mostrando una postura en una clase de yoga",
   },
 ];
 

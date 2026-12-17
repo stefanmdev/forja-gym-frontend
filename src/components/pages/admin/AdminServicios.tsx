@@ -1,11 +1,13 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { LuInfo, LuPencil, LuPlus, LuSearch, LuTrash2 } from "react-icons/lu";
+import { LuInfo, LuPlus } from "react-icons/lu";
 import { obtenerMensajeError } from "../../../helpers/api";
 import { borrarServicio, listarServicios } from "../../../helpers/queriesServicios";
 import type { ListadoServicios, Servicio } from "../../../interfaces/servicios";
 import { alertaError, avisoBreve, confirmarAccion } from "../../../utils/alertas";
 import CardServicio from "../../services/CardServicio";
+import BotonesAccion from "../../shared/BotonesAccion";
+import Buscador from "../../shared/Buscador";
 import { Cargando, MensajeError, SinResultados } from "../../shared/Estados";
 import Modal from "../../shared/Modal";
 import Paginacion from "../../shared/Paginacion";
@@ -18,7 +20,6 @@ const AdminServicios = () => {
   const [listado, setListado] = useState<ListadoServicios | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [textoBuscador, setTextoBuscador] = useState("");
   const [termino, setTermino] = useState("");
   const [pagina, setPagina] = useState(1);
   const [recarga, setRecarga] = useState(0);
@@ -55,12 +56,10 @@ const AdminServicios = () => {
     setRecarga((valor) => valor + 1);
   };
 
-  const buscar = (evento: FormEvent) => {
-    evento.preventDefault();
-    const limpio = textoBuscador.trim();
-    if (limpio === termino && pagina === 1) return;
+  const buscar = (nuevoTermino: string) => {
+    if (nuevoTermino === termino && pagina === 1) return;
     setCargando(true);
-    setTermino(limpio);
+    setTermino(nuevoTermino);
     setPagina(1);
   };
 
@@ -95,22 +94,7 @@ const AdminServicios = () => {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <form onSubmit={buscar} role="search" className="flex w-full max-w-md gap-2">
-          <div className="relative grow">
-            <LuSearch className="absolute top-1/2 left-3 -translate-y-1/2 text-texto-suave" aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Buscar servicios"
-              value={textoBuscador}
-              onChange={(evento) => setTextoBuscador(evento.target.value)}
-              placeholder="Buscar servicios"
-              className="campo pl-9"
-            />
-          </div>
-          <button type="submit" className="btn-secundario">
-            Buscar
-          </button>
-        </form>
+        <Buscador etiqueta="Buscar servicios" placeholder="Buscar servicios" alBuscar={buscar} className="w-full max-w-md" />
         <button type="button" onClick={() => setEdicion("nuevo")} className="btn-primario">
           <LuPlus aria-hidden="true" /> Nuevo servicio
         </button>
@@ -141,24 +125,12 @@ const AdminServicios = () => {
                     ) : (
                       <span className="insignia border-borde text-texto-suave">Oculto en la Home</span>
                     )}
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        className="btn-icono"
-                        onClick={() => setEdicion(servicio)}
-                        aria-label={`Editar ${servicio.nombre}`}
-                      >
-                        <LuPencil aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        className="btn-icono border-red-500/40 text-red-400 hover:border-red-500 hover:text-red-300"
-                        onClick={() => borrar(servicio)}
-                        aria-label={`Borrar ${servicio.nombre}`}
-                      >
-                        <LuTrash2 aria-hidden="true" />
-                      </button>
-                    </div>
+                    <BotonesAccion
+                      etiquetaEditar={`Editar ${servicio.nombre}`}
+                      etiquetaBorrar={`Borrar ${servicio.nombre}`}
+                      alEditar={() => setEdicion(servicio)}
+                      alBorrar={() => borrar(servicio)}
+                    />
                   </div>
                 </CardServicio>
               ))}
