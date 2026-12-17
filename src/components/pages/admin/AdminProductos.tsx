@@ -1,14 +1,13 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { LuPencil, LuPlus, LuSearch, LuStar, LuTrash2 } from "react-icons/lu";
+import { LuPlus } from "react-icons/lu";
 import { obtenerMensajeError } from "../../../helpers/api";
 import { borrarProducto, editarProducto, listarProductos } from "../../../helpers/queriesProductos";
 import { CATEGORIAS_PRODUCTO, type CategoriaProducto, type ListadoProductos, type Producto } from "../../../interfaces/productos";
 import { alertaError, avisoBreve, confirmarAccion } from "../../../utils/alertas";
-import { formatearPrecio } from "../../../utils/formateador";
+import FilaProducto from "../../services/FilaProducto";
+import Buscador from "../../shared/Buscador";
 import { Cargando, MensajeError, SinResultados } from "../../shared/Estados";
-import Imagen from "../../shared/FotoPlaceholder";
-import Interruptor from "../../shared/Interruptor";
 import Modal from "../../shared/Modal";
 import Paginacion from "../../shared/Paginacion";
 import FormularioProducto from "./FormularioProducto";
@@ -20,7 +19,6 @@ const AdminProductos = () => {
   const [listado, setListado] = useState<ListadoProductos | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [textoBuscador, setTextoBuscador] = useState("");
   const [termino, setTermino] = useState("");
   const [categoria, setCategoria] = useState<CategoriaProducto | "">("");
 
@@ -73,10 +71,9 @@ const AdminProductos = () => {
     setPagina(1);
   };
 
-  const buscar = (evento: FormEvent) => {
-    evento.preventDefault();
-    if (textoBuscador.trim() === termino && pagina === 1) return;
-    aplicarFiltro(() => setTermino(textoBuscador.trim()));
+  const buscar = (nuevoTermino: string) => {
+    if (nuevoTermino === termino && pagina === 1) return;
+    aplicarFiltro(() => setTermino(nuevoTermino));
   };
 
   const cambiarActivo = async (producto: Producto) => {
@@ -134,22 +131,7 @@ const AdminProductos = () => {
     <div>
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-col gap-3 md:flex-row">
-          <form onSubmit={buscar} role="search" className="flex gap-2">
-            <div className="relative grow">
-              <LuSearch className="absolute top-1/2 left-3 -translate-y-1/2 text-texto-suave" aria-hidden="true" />
-              <input
-                type="search"
-                aria-label="Buscar productos"
-                value={textoBuscador}
-                onChange={(evento) => setTextoBuscador(evento.target.value)}
-                placeholder="Buscar productos"
-                className="campo pl-9"
-              />
-            </div>
-            <button type="submit" className="btn-secundario">
-              Buscar
-            </button>
-          </form>
+          <Buscador etiqueta="Buscar productos" placeholder="Buscar productos" alBuscar={buscar} />
           <select
             aria-label="Filtrar por estado"
             className="campo md:w-44"
@@ -209,47 +191,14 @@ const AdminProductos = () => {
                 </thead>
                 <tbody className="divide-y divide-borde">
                   {listado.productos.map((producto) => (
-                    <tr key={producto._id}>
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          <Imagen src={producto.imagen} alt="" className="size-11 shrink-0 rounded-lg" textoAlternativo="" />
-                          <div className="min-w-0">
-                            <p className="flex items-center gap-1.5 font-semibold text-white">
-                              {producto.nombre}
-                              {producto.destacado && <LuStar className="text-lima" role="img" aria-label="Destacado" />}
-                            </p>
-                            <p className="max-w-64 truncate text-xs text-texto-suave">{producto.descripcion}</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 text-zinc-300">{producto.categoria}</td>
-                      <td className="px-4 py-3 font-semibold text-white">{formatearPrecio(producto.precio)}</td>
-                      <td className={`px-4 py-3 ${producto.stock === 0 ? "font-semibold text-red-400" : "text-zinc-300"}`}>{producto.stock}</td>
-                      <td className="px-4 py-3">
-                        <Interruptor
-                          etiqueta={producto.activo ? "Activo" : "Oculto"}
-                          checked={producto.activo}
-                          aria-label={`Mostrar ${producto.nombre} en la tienda`}
-                          disabled={cambiandoId === producto._id}
-                          onChange={() => cambiarActivo(producto)}
-                        />
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex justify-end gap-2">
-                          <button type="button" className="btn-icono" onClick={() => setEdicion(producto)} aria-label={`Editar ${producto.nombre}`}>
-                            <LuPencil aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            className="btn-icono border-red-500/40 text-red-400 hover:border-red-500 hover:text-red-300"
-                            onClick={() => borrar(producto)}
-                            aria-label={`Eliminar ${producto.nombre}`}
-                          >
-                            <LuTrash2 aria-hidden="true" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
+                    <FilaProducto
+                      key={producto._id}
+                      producto={producto}
+                      cambiando={cambiandoId === producto._id}
+                      alCambiarActivo={cambiarActivo}
+                      alEditar={setEdicion}
+                      alBorrar={borrar}
+                    />
                   ))}
                 </tbody>
               </table>

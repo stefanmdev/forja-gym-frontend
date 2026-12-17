@@ -1,9 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { LuSearch } from "react-icons/lu";
+import { useEffect, useState } from "react";
 import { obtenerMensajeError } from "../../helpers/api";
 import { listarCatalogo, type ParametrosCatalogo } from "../../helpers/queriesCatalogo";
 import { CATEGORIAS_PRODUCTO, type CategoriaProducto, type ListadoProductos } from "../../interfaces/productos";
 import { Cargando, MensajeError, SinResultados } from "../shared/Estados";
+import Buscador from "../shared/Buscador";
 import EncabezadoSeccion from "../shared/EncabezadoSeccion";
 import Paginacion from "../shared/Paginacion";
 import BotonAgregarCarrito from "../services/BotonAgregarCarrito";
@@ -25,8 +25,6 @@ const Tienda = () => {
   const [listado, setListado] = useState<ListadoProductos | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  // textoBuscador cambia con cada tecla; termino solo al enviar el buscador (una consulta por búsqueda)
-  const [textoBuscador, setTextoBuscador] = useState("");
   const [termino, setTermino] = useState("");
   const [categoria, setCategoria] = useState<CategoriaProducto | "">("");
   const [orden, setOrden] = useState<Orden>("destacados");
@@ -60,12 +58,10 @@ const Tienda = () => {
   }, [termino, categoria, orden, pagina, recarga]);
 
   // Cada cambio de filtro vuelve a la página 1
-  const buscar = (evento: FormEvent) => {
-    evento.preventDefault();
-    const limpio = textoBuscador.trim();
-    if (limpio === termino && pagina === 1) return;
+  const buscar = (nuevoTermino: string) => {
+    if (nuevoTermino === termino && pagina === 1) return;
     setCargando(true);
-    setTermino(limpio);
+    setTermino(nuevoTermino);
     setPagina(1);
   };
 
@@ -102,23 +98,13 @@ const Tienda = () => {
       />
 
       <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <form onSubmit={buscar} role="search" className="flex w-full gap-2 lg:max-w-md">
-          <div className="relative grow">
-            <LuSearch className="absolute top-1/2 left-3 -translate-y-1/2 text-texto-suave" aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Buscar productos por nombre o categoría"
-              value={textoBuscador}
-              onChange={(evento) => setTextoBuscador(evento.target.value)}
-              placeholder="Buscar productos"
-              maxLength={100}
-              className="campo pl-9"
-            />
-          </div>
-          <button type="submit" className="btn-secundario">
-            Buscar
-          </button>
-        </form>
+        <Buscador
+          etiqueta="Buscar productos por nombre o categoría"
+          placeholder="Buscar productos"
+          alBuscar={buscar}
+          maxLength={100}
+          className="w-full lg:max-w-md"
+        />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           {listado && !cargando && !error && (

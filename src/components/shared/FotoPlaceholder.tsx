@@ -1,16 +1,5 @@
 import { useState } from "react";
-import { LuCamera } from "react-icons/lu";
 import sinImagen from "../../assets/sin-imagen.svg";
-
-// Recuadro gris para las fotos reales, igual que en los mockups
-export const FotoPlaceholder = ({ texto = "Foto", className = "" }: { texto?: string; className?: string }) => (
-  <div
-    className={`flex items-center justify-center gap-2 bg-linear-to-b from-superficie-2 to-superficie text-xs text-texto-suave ${className}`}
-  >
-    <LuCamera aria-hidden="true" className="size-4 shrink-0" />
-    <span className="text-center">{texto}</span>
-  </div>
-);
 
 interface ImagenProps {
   src: string;
